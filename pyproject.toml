@@ -1,0 +1,19 @@
+[project]
+name = "newsroom"
+version = "0.1.0"
+description = "Topic classifier and self-checking briefing agent over 10kGNAD"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "datasets", "scikit-learn>=1.10", "numpy", "joblib", "langgraph",
+    "openai", "pydantic", "python-dotenv", "bm25s", "pystemmer",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
