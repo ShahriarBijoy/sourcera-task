@@ -55,7 +55,20 @@ flowchart LR
 
 State: the request, the opened articles, every version of every bullet with its check, and what is still missing.
 
-The model chooses what to search and read. Code starts the check, so the model cannot skip it. Writer and checker come from two companies, so no model checks its own text. Research stops after 8 rounds, 20 tool calls, 9 articles or 5 cents. I chose LangGraph because the loops and exits are written down as a graph that I can test.
+**What is free and what is fixed.** The model chooses what to search and read, because the right search words are not known in advance: the six requests needed between 2 and 7 searches. The check is a fixed step. `check_claim` is not in the model's tool list, code calls it for every bullet, so the model cannot skip it. Writer and checker come from two companies, because a model can miss its own mistake twice.
+
+**Why LangGraph.** The flow has two loops, one jump back and a step that must always run. A ready-made agent is one free loop, where the check would be a tool the model can forget. LangGraph lets me write the flow down as nodes and edges and test the paths with a fake model. Plain Python would also work, but I would have to write the routing and the state handling myself.
+
+**Why these limits.** Whichever limit is reached first ends the research, and the agent writes from what it has opened. Each limit has its own test.
+
+| Limit | Most used in the six runs | Why this number |
+|---|---|---|
+| 8 rounds | 7 | Research takes 3 to 5 rounds, a second look for a missing part 2 to 4 more |
+| 20 tool calls | 11 | One round can hold many calls, so rounds alone do not stop a flood of searches |
+| 9 articles | 6 | The prompt asks for 3 to 6, which leaves 3 for the second look |
+| 5 cents | 1.5 | More than three times the most expensive run, so one broken run costs little of the 5 USD key |
+
+These were starting values that I checked against the runs, I did not test others. Rounds are the tightest: 5 of 45 runs during development used all 8.
 
 ### How Part 1 helps Part 2
 
