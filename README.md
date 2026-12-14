@@ -63,7 +63,7 @@ State: the request, the opened articles, every version of every bullet with its 
 
 | Limit | Most used in the six runs | Why this number |
 |---|---|---|
-| 8 rounds | 7 | Research took up to 5 rounds, a second look for a missing part up to 4 more |
+| 8 rounds | 7 | Research took up to 5 rounds, and a second look for a missing part usually 3 more |
 | 20 tool calls | 11 | One round can hold many calls, so rounds alone do not stop a flood of searches |
 | 9 articles | 6 | The prompt asks for 3 to 6, which leaves 3 for the second look |
 | 5 cents | 1.5 | More than three times the most expensive run, so one broken run costs little of the 5 USD key |
