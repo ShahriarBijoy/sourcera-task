@@ -95,7 +95,7 @@ C = 10 and the choice between the models come from 5-fold cross-validation on th
 
 ### Checker: 100 human-labelled claims, and a second sample
 
-The 100 claims from the task contain only 8 false ones, too few to say how many false claims get through. So sample B takes all 57 false claims of AggreFact-CNN and 57 true ones (seed 42). The samples overlap. The prompt was tuned only on 40 separate practice claims and frozen before this single run.
+The 100 claims from the task contain only 8 false ones, too few to say how many false claims get through. So sample B takes all 57 false claims of AggreFact-CNN and 57 true ones (seed 42). The samples overlap. The prompt was tuned only on 40 separate practice claims and frozen before this run.
 
 | | Checker, sample A (100) | Checker, sample B (114) | Always "supported", A / B |
 |---|---|---|---|
@@ -108,6 +108,8 @@ The 100 claims from the task contain only 8 false ones, too few to say how many 
 The order is the order that matters to an editor. A false claim that gets through ends up in print, a blocked true one costs a minute. Accuracy comes last because it misleads: on sample A, approving everything scores .92 and beats the checker. A second baseline, "80% of the claim's words are in the source", catches 1 of 57.
 
 **The checker is a filter and not a guarantee.** About one false claim in three gets through, and confidence does not warn: all 20 that got through had a confidence of .98 or more. The test claims are English, while most of the agent's bullets are German.
+
+**One run is not exact.** Afterwards I ran sample A three more times with nothing changed. The checker blocked 17, 14 and 12 of the 92 true claims and caught 5, 5 and 6 of the 8 false ones, so the 16 in the table is at the high end. With the model's default thinking instead of `low` it blocked 10, 12 and 11. That looks better, but I did not switch: choosing a setting on these claims would be tuning on the test. The runs are in `results/checker_repeats.json`.
 
 ### Hand check of 10 bullets
 
@@ -130,7 +132,7 @@ The sample has 7 of the 14 released and 3 of the 4 rejected wordings from the fo
 | Own: Panama Papers and Austria (in English) | partly covered | 3 | 2 | 1.03 cents | 20 s |
 | Own: result of the Brexit vote (a trap) | not covered | 0 | 0 | 0.44 cents | 11 s |
 
-The trap: every model knows the result, but the archive ends before the vote. The whole project, with all development runs, cost 0.43 USD by the log in `results/cost_log.jsonl` (0.42 USD by OpenRouter's own count).
+The trap: every model knows the result, but the archive ends before the vote. The whole project, with all development and repeat runs, cost 0.60 USD.
 
 ## Where it fails
 
@@ -146,7 +148,7 @@ The agent's prompts were adjusted while looking at these six requests, so they a
 - **Bullets of up to 40 words:** they became small paragraphs with several facts, and one wrong detail sank the whole bullet. Now it is one sentence each.
 - **"Write in the language of the request" as a prompt rule only:** one German request came back with three English bullets. Now the model must name the language in a fixed field first, and code passes it on.
 
-**With one more week:** let a rewrite switch to another opened article, find the date of each article, label German claims by hand to test the checker in the language it works in, check each fact of a bullet alone, and measure the search before adding embeddings. The second look has not been shown to help, so I would test that too.
+**With one more week:** let a rewrite switch to another opened article, choose the checker's thinking setting on new practice claims, find the date of each article, label German claims by hand to test the checker in the language it works in, check each fact of a bullet alone, and measure the search before adding embeddings. The second look has not been shown to help, so I would test that too.
 
 ## AI tools
 
