@@ -25,7 +25,8 @@ To ask your own question: `uv run part2_briefings.py "Your question"`
 | `uv run part1_options.py` | compares the classifiers, about 10 minutes |
 | `uv run part2_search_options.py` | compares BM25, embeddings and hybrid search, about 15 cents |
 | `uv run part2_checker.py` | tests the checker, about 4 cents. Needs an `HF_TOKEN` in `.env` and the accepted terms of [LLM-AggreFact](https://huggingface.co/datasets/lytang/LLM-AggreFact) |
-| `uv run part2_handcheck.py score` | counts the hand check |
+| `uv run part2_checker.py practice` | runs the 40 practice claims for the checker prompt |
+| `uv run part2_handcheck.py` | builds the page for the hand check, and `score` after it counts my answers |
 
 With pip you need Python 3.12 or 3.13. Write `python` instead of `uv run`, and `python -m pytest` for the tests.
 
@@ -195,7 +196,7 @@ With one more week I would:
 
 Claude Code wrote the code and I directed it. Agents worked in parallel: one built and tested the checker while another built the classifier and the briefing agent. For the classifier I had five options compared on the same folds: logistic regression, SVM, SVM with calibration, naive Bayes and nearest neighbours.
 
-Gemini 4 Neon, a model from another company, reviewed what Claude had written. It reported eight problems. Seven were fixed, and the last one is noted in the code (the spending cap can be passed by less than a cent).
+Gemini 4 Neon, a model from another company, reviewed what Claude had written. It reported eight problems. Seven were fixed. I left the last one: calls that are already running can pass the spending cap by less than a cent.
 
 I checked the output with 53 automatic tests, a second full run of Part 1 that gave the same numbers, and the hand check above. The 40 practice claims for tuning the checker prompt were written and labelled by AI.
 

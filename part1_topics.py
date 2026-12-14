@@ -1,4 +1,3 @@
-"""Part 1: choose the classifier on the training split, then open the test split once."""
 import json
 import time
 
@@ -19,7 +18,6 @@ FOLDS = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
 
 def cross_validate(model, texts, topics) -> list[float]:
-    """Macro-F1 on five folds of the training split. The vectorizer is refitted in every fold."""
     start = time.perf_counter()
     scores = cross_val_score(model, texts, topics, cv=FOLDS, scoring="f1_macro", n_jobs=5)
     print(f"  {np.mean(scores):.4f}  ({time.perf_counter() - start:.0f} s)", flush=True)
@@ -57,7 +55,6 @@ def main() -> None:
     ])
     svm_scores = cross_validate(svm, texts, topics)
 
-    # Every choice is made here, before the test split is used.
     use_improved = np.mean(improved_scores) > np.mean(scores[chosen_c])
 
     print("Opening the test split", flush=True)

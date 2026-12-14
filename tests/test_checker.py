@@ -1,4 +1,3 @@
-"""Offline tests for the checker. The model is replaced by a fixed answer."""
 import pytest
 
 import part2_checker
@@ -11,7 +10,6 @@ DOC = "Die Firma zahlte am 24. April 3,5 Mio. Euro. Huber bestreitet das. Das Ve
 
 @pytest.fixture
 def model_says(monkeypatch):
-    """Let the fake model give this answer to the next check."""
     def set_answer(label="supported", confidence=0.9, sentences=(1,), problem=""):
         answer = CheckerAnswer(problem=problem, label=label, confidence=confidence, sentences=list(sentences))
         monkeypatch.setattr(checker, "ask", lambda **_: answer)

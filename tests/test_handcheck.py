@@ -7,7 +7,7 @@ def wording(request, bullet, label):
 
 def test_sample_has_ten_different_bullets_with_the_rejected_ones():
     wordings = [wording("1-vw", i, "supported") for i in range(12)]
-    wordings += [wording("1-vw", 0, "unsupported"), wording("1-vw", 1, "unsupported")]  # later rewritten
+    wordings += [wording("1-vw", 0, "unsupported"), wording("1-vw", 1, "unsupported")]
     sample, sizes = pick(wordings)
     assert len(sample) == 10
     assert len({(w["request"], w["bullet"]) for w in sample}) == 10

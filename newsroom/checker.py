@@ -1,22 +1,18 @@
-"""Does the source support this claim? Used by the agent and tested in part2_checker.py."""
 import re
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from newsroom import llm
 from newsroom.llm import Call, ask
 
 MAX_EVIDENCE = 4
 
-# A full stop after one of these does not end a sentence. Splitting too rarely is harmless
-# (the quote is just longer), splitting too often leaves half a sentence as evidence.
 ABBREVIATIONS = {
     "mio", "mrd", "dr", "st", "bzw", "ca", "prof", "mag", "ing", "nr", "co", "usw", "etc", "vgl",
     "mr", "mrs", "ms",
 }
-# The last word, the punctuation, closing quotes or brackets, then a space before a non-lower-case letter.
-SENTENCE_END = re.compile(r"(\w*)([.!?]+)[)\"'“”»]*\s+(?=[^\sa-zäöüß])")
+POSSIBLE_SENTENCE_END = re.compile(r"(?P<word>\w*)(?P<mark>[.!?]+)[)\"'“”»]*\s+(?=[^\sa-zäöüß])")
 
 SYSTEM_PROMPT = """\
 You check a claim against a source for a news editor. An editor will trust your answer, so a false claim \
@@ -43,14 +39,14 @@ Answer with:
 
 class ClaimCheck(BaseModel):
     label: Literal["supported", "unsupported"]
-    confidence: float          # 0 to 1
-    evidence: list[str]        # full sentences copied from the source by code
-    problem: str               # what is wrong, empty if supported
+    confidence: float = Field(ge=0, le=1)
+    evidence: list[str]
+    problem: str
 
 
 class CheckerAnswer(BaseModel):
     """What the model fills in. The problem comes first, so it looks for one before it decides."""
-    model_config = ConfigDict(extra="forbid")  # the strict JSON schema needs this
+    model_config = ConfigDict(extra="forbid")
 
     problem: str
     label: Literal["supported", "unsupported"]
@@ -58,22 +54,22 @@ class CheckerAnswer(BaseModel):
     sentences: list[int]
 
 
+def ends_sentence(word: str, mark: str) -> bool:
+    ordinal_or_initial = word.isdigit() or len(word) == 1
+    return mark != "." or not (ordinal_or_initial or word.lower() in ABBREVIATIONS)
+
+
 def split_sentences(text: str) -> list[str]:
-    """Cut the text into sentences. Only the white space between them is dropped."""
     sentences, start = [], 0
-    for match in SENTENCE_END.finditer(text):
-        word, mark = match.groups()
-        # "24. April", "z. B.", "H. Muster" and "3,5 Mio. Euro" go on after the full stop.
-        if mark == "." and (word.isdigit() or len(word) == 1 or word.lower() in ABBREVIATIONS):
-            continue
-        sentences.append(text[start:match.end()].strip())
-        start = match.end()
+    for match in POSSIBLE_SENTENCE_END.finditer(text):
+        if ends_sentence(match["word"], match["mark"]):
+            sentences.append(text[start:match.end()].strip())
+            start = match.end()
     rest = text[start:].strip()
     return sentences + [rest] if rest else sentences
 
 
 def check_claim(doc: str, claim: str, calls: list[Call] | None = None) -> ClaimCheck:
-    """Ask the checker model, then let code copy the evidence, so a quote can never be invented."""
     sentences = split_sentences(doc)
     numbered = "\n".join(f"[{number}] {sentence}" for number, sentence in enumerate(sentences, start=1))
     answer = ask(
@@ -92,7 +88,6 @@ def check_claim(doc: str, claim: str, calls: list[Call] | None = None) -> ClaimC
     confidence = min(1.0, max(0.0, answer.confidence))
 
     if answer.label == "supported" and not evidence:
-        # The model was sure of the opposite label, so its confidence says nothing about this one.
         return ClaimCheck(label="unsupported", confidence=0.5, evidence=[],
                           problem="The checker named no source sentence that supports the claim.")
     problem = "" if answer.label == "supported" else answer.problem

@@ -1,8 +1,3 @@
-"""The only door to OpenRouter.
-
-Every call goes through chat() or ask(), so rate limits, retries, the spend cap and the
-cost log live in one place.
-"""
 import json
 import os
 import threading
@@ -17,13 +12,12 @@ from pydantic import BaseModel, ValidationError
 from newsroom import ROOT
 
 WRITER_MODEL = "anthropic/claude-haiku-5.5"
-CHECKER_MODEL = "openai/gpt-6-luna"  # another vendor, so no model marks its own work
+CHECKER_MODEL = "openai/gpt-6-luna"
 
 COST_LOG = ROOT / "results" / "cost_log.jsonl"
-# Checked before every call. Calls already on their way can overshoot it, by less than a cent.
 PROJECT_CAP_USD = float(os.environ.get("PROJECT_CAP_USD", "1.00"))
-MAX_PARALLEL_CALLS = 8   # rate limit on our side
-MAX_HTTP_RETRIES = 4     # 429 and 5xx, with exponential backoff (done by the openai client)
+MAX_PARALLEL_CALLS = 8
+MAX_HTTP_RETRIES = 4
 TIMEOUT_SECONDS = 90
 
 _slots = threading.Semaphore(MAX_PARALLEL_CALLS)
@@ -33,16 +27,15 @@ Schema = TypeVar("Schema", bound=BaseModel)
 
 
 class LLMError(RuntimeError):
-    """The model gave no usable answer."""
+    pass
 
 
 class BudgetExceeded(LLMError):
-    """The project spend cap is reached. No further call is made."""
+    pass
 
 
 @dataclass
 class Call:
-    """What one model call used. The sum of these is the trace."""
     name: str
     model: str
     input_tokens: int
@@ -65,7 +58,6 @@ def _client() -> OpenAI:
 
 
 def total_spent() -> float:
-    """Dollars spent by this project so far, from the cost log."""
     if not COST_LOG.exists():
         return 0.0
     with COST_LOG.open(encoding="utf-8") as file:
@@ -79,6 +71,17 @@ def _log(call: Call) -> None:
         file.write(json.dumps(entry) + "\n")
 
 
+def _stop_at_cap() -> None:
+    with _log_lock:
+        spent = total_spent()
+    if spent >= PROJECT_CAP_USD:
+        raise BudgetExceeded(f"Project cap of {PROJECT_CAP_USD} USD reached ({spent:.4f} spent).")
+
+
+def _cost(usage: Any) -> float:
+    return float(getattr(usage, "cost", None) or 0.0)
+
+
 def chat(
     name: str,
     model: str,
@@ -88,7 +91,6 @@ def chat(
     response_format: dict[str, Any] | None = None,
     max_tokens: int = 4000,
 ) -> Any:
-    """Make one model call. Appends what it used to `calls` and returns the message."""
     options: dict[str, Any] = {}
     if tools:
         options["tools"] = tools
@@ -97,10 +99,7 @@ def chat(
 
     # OpenRouter can answer with status 200 and nothing in it, so an empty answer gets one more try.
     for _ in range(2):
-        with _log_lock:
-            spent = total_spent()
-        if spent >= PROJECT_CAP_USD:
-            raise BudgetExceeded(f"Project cap of {PROJECT_CAP_USD} USD reached ({spent:.4f} spent).")
+        _stop_at_cap()
         response, seconds = _send(name, model, messages, max_tokens, options)
         if response.usage:
             call = Call(
@@ -108,7 +107,7 @@ def chat(
                 model=model,
                 input_tokens=response.usage.prompt_tokens,
                 output_tokens=response.usage.completion_tokens,
-                cost_usd=float(getattr(response.usage, "cost", None) or 0.0),
+                cost_usd=_cost(response.usage),
                 seconds=seconds,
             )
             calls.append(call)
@@ -129,14 +128,13 @@ def _send(name: str, model: str, messages: list, max_tokens: int, options: dict)
                 messages=messages,
                 max_tokens=max_tokens,
                 extra_body={
-                    "usage": {"include": True},  # the real cost, not an estimate from a price list
+                    "usage": {"include": True},
                     "reasoning": {"effort": "low"},
-                    # Without this, OpenRouter may choose a provider that ignores the JSON schema.
                     "provider": {"require_parameters": True, "data_collection": "deny"},
                 },
                 **options,
             )
-        except OpenAIError as error:  # still failing after the client's own retries
+        except OpenAIError as error:
             raise LLMError(f"{name}: {model} failed: {error}") from error
         return response, round(time.perf_counter() - start, 2)
 
@@ -149,7 +147,6 @@ def ask(
     calls: list[Call],
     max_tokens: int = 4000,
 ) -> Schema:
-    """Ask for an answer in a fixed JSON shape. One more try if it is broken, then give up."""
     response_format = {
         "type": "json_schema",
         "json_schema": {"name": schema.__name__, "strict": True, "schema": schema.model_json_schema()},
@@ -162,3 +159,21 @@ def ask(
         except ValidationError as error:
             problem = error
     raise LLMError(f"{name}: no valid {schema.__name__} after two tries") from problem
+
+
+def embed(model: str, texts: list[str]) -> list[list[float]]:
+    _stop_at_cap()
+    with _slots:
+        start = time.perf_counter()
+        try:
+            response = _client().embeddings.create(
+                model=model,
+                input=texts,
+                encoding_format="float",
+                extra_body={"provider": {"data_collection": "deny"}},
+            )
+        except OpenAIError as error:
+            raise LLMError(f"embed: {model} failed: {error}") from error
+        seconds = round(time.perf_counter() - start, 2)
+    _log(Call("embed", model, response.usage.prompt_tokens, 0, _cost(response.usage), seconds))
+    return [item.embedding for item in sorted(response.data, key=lambda item: item.index)]

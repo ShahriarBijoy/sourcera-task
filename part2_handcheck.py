@@ -1,8 +1,3 @@
-"""The hand check. A person decides, this script only prepares and counts.
-
-    uv run part2_handcheck.py          makes results/hand_check.html with 10 bullets
-    uv run part2_handcheck.py score    reads results/hand_check_answers.json and counts
-"""
 import hashlib
 import html
 import json
@@ -19,7 +14,7 @@ from newsroom.checker import split_sentences
 RESULTS = ROOT / "results"
 SAMPLE_PATH = RESULTS / "hand_check_sample.json"
 ANSWERS_PATH = RESULTS / "hand_check_answers.json"
-ENGLISH_REQUESTS = {  # the four requests of the task
+ENGLISH_REQUESTS = {
     "1-vw": "VW emissions scandal: what happened, and what does it mean for Austria?",
     "2-heta": "Hypo Alpe Adria and Heta: where does the wind-down stand?",
     "3-wahl": "Presidential election: who are the candidates, and how did the election go?",
@@ -36,21 +31,15 @@ class Translation(BaseModel):
 
 
 def pick(wordings: list[dict]) -> tuple[list[dict], dict[str, int]]:
-    """10 different bullets: up to 4 that the checker rejected, the rest released ones.
-
-    With released bullets only, "how many did the checker catch" would always be zero.
-    Also returns how many of each kind there were.
-    """
     wordings = [w for w in wordings if w["request"] in ENGLISH_REQUESTS and w["check"]]
     generator = random.Random(42)
     sample, used, sizes = [], set(), {}
-    for label, wanted in (("unsupported", MAX_REJECTED), ("supported", SIZE)):
+    for label, fill_up_to in (("unsupported", MAX_REJECTED), ("supported", SIZE)):
         group = [w for w in wordings if w["check"]["label"] == label]
         sizes[label] = len(group)
         for wording in generator.sample(group, len(group)):
-            # Two wordings of one bullet side by side would show which of them was rejected.
             bullet = (wording["request"], wording["bullet"])
-            if len(sample) < wanted and bullet not in used:
+            if len(sample) < fill_up_to and bullet not in used:
                 sample.append(wording)
                 used.add(bullet)
     generator.shuffle(sample)
@@ -58,17 +47,12 @@ def pick(wordings: list[dict]) -> tuple[list[dict], dict[str, int]]:
 
 
 def most_similar(sentences: list[str], claim: str) -> set[int]:
-    """The sentences that share the most words with the claim, as a place to start reading.
-
-    Not the checker's evidence: that would show what the checker thought, and steer the person.
-    """
     words = {word for word in tokenize(claim) if len(word) > 3 or word.isdigit()}
     shared = [len(words & set(tokenize(sentence))) for sentence in sentences]
     return set(sorted(range(len(sentences)), key=lambda i: -shared[i])[:HIGHLIGHTS])
 
 
 def translate(sentences: list[str]) -> list[str]:
-    """English for the German, sentence by sentence. A reading aid, not evidence."""
     numbered = "\n".join(f"[{i}] {sentence}" for i, sentence in enumerate(sentences, start=1))
     prompt = (f"Translate these {len(sentences)} numbered sentences into English, literally. Keep every name, "
               f"number and date. Return exactly {len(sentences)} translations in the same order, without the "
@@ -81,17 +65,12 @@ def translate(sentences: list[str]) -> list[str]:
 
 
 def briefing_of(request: str, wordings: list[dict], sample: list[dict]) -> list[dict]:
-    """All bullets the agent wrote for one request, one wording each, in their order.
-
-    A sampled bullet shows the sampled wording everywhere, so the list does not tell which one was reworded.
-    """
     chosen = {w["bullet"]: w for w in wordings if w["request"] == request}
     chosen |= {w["bullet"]: w for w in sample if w["request"] == request}
     return [chosen[bullet] for bullet in sorted(chosen)]
 
 
 def make_request(request: str, wordings: list[dict], sample: list[dict]) -> str:
-    """One request: its bullets as a list, then a card for every bullet that has to be judged."""
     bullets = briefing_of(request, wordings, sample)
     title = f"<h2>{html.escape(ENGLISH_REQUESTS[request])}</h2>"
     if not bullets:
@@ -109,9 +88,7 @@ def make_request(request: str, wordings: list[dict], sample: list[dict]) -> str:
 
 
 def make_card(number: int, title: str, wording: dict, english_text: str) -> str:
-    """`number` is the place in the sample. The answers are saved under it."""
     sentences = split_sentences(get_article(wording["article_id"]))
-    # Not in one call with the bullet: a translator that sees both could smooth over a difference between them.
     article_english = translate(sentences)
     similar = most_similar(sentences, wording["text"])
     rows = "".join(
@@ -193,7 +170,6 @@ def make() -> None:
     SAMPLE_PATH.write_text(json.dumps(saved, indent=2, ensure_ascii=False), encoding="utf-8")
     with ThreadPoolExecutor(len(ENGLISH_REQUESTS)) as pool:
         cards = list(pool.map(lambda request: make_request(request, wordings, sample), ENGLISH_REQUESTS))
-    # The key changes with the sample, so old answers never land on new bullets.
     key = hashlib.sha256("".join(w["text"] for w in sample).encode()).hexdigest()[:12]
     page = PAGE.replace("__CARDS__", "\n".join(cards)).replace("__COUNT__", str(len(sample))).replace("__KEY__", key)
     (RESULTS / "hand_check.html").write_text(page, encoding="utf-8")

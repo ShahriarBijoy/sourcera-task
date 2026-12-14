@@ -1,4 +1,3 @@
-"""Search on a tiny archive, so no download is needed."""
 import pytest
 
 from newsroom import archive
@@ -15,7 +14,7 @@ def tiny_archive(monkeypatch):
     }
     articles = {key: Article(key, text, topic) for key, (text, topic) in texts.items()}
     topics = {key: {"topic": a.topic, "confidence": 0.9} for key, a in articles.items()}
-    topics["train-1"]["confidence"] = 0.4  # the classifier is not sure here
+    topics["train-1"]["confidence"] = 0.4
     monkeypatch.setattr(archive, "load_archive", lambda: articles)
     monkeypatch.setattr(archive, "load_article_topics", lambda: topics)
     archive.load_index.cache_clear()

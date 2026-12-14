@@ -1,4 +1,3 @@
-"""Load .env before anything else, so the keys are there for OpenRouter and Hugging Face."""
 import sys
 from pathlib import Path
 

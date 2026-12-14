@@ -1,18 +1,5 @@
-"""Which search? BM25, embeddings, or both, on the same 50 requests.
-
-The agent uses BM25. This script only compares, the agent does not import it.
-
-1. Claude Haiku reads 50 random articles and writes the request an editor could type, plus three short searches.
-2. Every method returns its best 6 articles per search.
-3. GPT-6 Luna scores every article that any method found. It is not told which method found it.
-
-uv run part2_search_options.py
-
-Requests and scores are saved, so a second run only pays for the article vectors (about 15 cents, kept in models/).
-"""
 import json
 import random
-import time
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -24,12 +11,12 @@ from newsroom.data import load_archive
 from newsroom.metrics import SEED, bootstrap_interval
 
 REQUESTS = 50
-POOL = 50     # how many hits of each list the hybrid search mixes
-RRF_K = 60    # the usual constant of reciprocal rank fusion, not tuned
-USEFUL = 2    # the judge's best score
+HITS_PER_RANKING = 50
+RRF_K = 60
+USEFUL_SCORE = 2
+EMBED_CHARACTERS = 24000
 RESULT = ROOT / "results" / "search_options.json"
 
-# name: (model, text in front of a query). Two embedders, so that one weak model cannot decide the result.
 EMBEDDERS = {
     "BGE-M3": ("baai/bge-m3", ""),
     "Qwen3": ("qwen/qwen3-embedding-8b",
@@ -71,47 +58,35 @@ class Score(BaseModel):
     score: int = Field(description="0, 1 or 2")
 
 
-# ---------- the three kinds of search ----------
-
-def embed(model: str, texts: list[str]) -> np.ndarray:
-    """One vector of length 1 per text, so a dot product says how close two meanings are."""
-    if llm.total_spent() >= llm.PROJECT_CAP_USD:
-        raise llm.BudgetExceeded("Project cap reached. PROJECT_CAP_USD in .env changes it.")
-    start = time.perf_counter()
-    answer = llm._client().embeddings.create(
-        model=model, input=texts, encoding_format="float", extra_body={"provider": {"data_collection": "deny"}})
-    llm._log(llm.Call("embed", model, answer.usage.prompt_tokens, 0, float(getattr(answer.usage, "cost", None) or 0.0),
-                      round(time.perf_counter() - start, 2)))
-    vectors = np.array([item.embedding for item in sorted(answer.data, key=lambda item: item.index)], dtype=np.float32)
+def unit_vectors(model: str, texts: list[str]) -> np.ndarray:
+    vectors = np.array(llm.embed(model, texts), dtype=np.float32)
     return vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
 
 
 def article_vectors(name: str) -> np.ndarray:
-    """The whole archive as vectors. Made once, then read from disk."""
     path = ROOT / "models" / f"vectors_{name}.npy"
     if not path.exists():
-        texts = [article.text[:24000] for article in load_archive().values()]  # both models read up to 8,000 tokens
+        model, _ = EMBEDDERS[name]
+        texts = [article.text[:EMBED_CHARACTERS] for article in load_archive().values()]
         batches = [texts[start:start + 32] for start in range(0, len(texts), 32)]
         with ThreadPoolExecutor(llm.MAX_PARALLEL_CALLS) as pool:
-            vectors = np.vstack(list(pool.map(lambda batch: embed(EMBEDDERS[name][0], batch), batches)))
+            vectors = np.vstack(list(pool.map(lambda batch: unit_vectors(model, batch), batches)))
         path.parent.mkdir(exist_ok=True)
         np.save(path, vectors.astype(np.float16))
     return np.load(path).astype(np.float32)
 
 
 def best(scores: np.ndarray) -> list[int]:
-    return [int(row) for row in np.argsort(-scores)[:POOL] if scores[row] > 0]
+    return [int(row) for row in np.argsort(-scores)[:HITS_PER_RANKING] if scores[row] > 0]
 
 
 def by_words(query: str) -> list[int]:
-    """The agent's own search: the same index, the same word stems."""
     index = load_index()
-    known = [token for token in tokenize(query) if index.articles_with[token]]
+    known = [token for token in tokenize(query) if index.articles_per_word[token]]
     return best(index.bm25.get_scores(known)) if known else []
 
 
 def mix(first: list[int], second: list[int]) -> list[int]:
-    """Hybrid search. An article gets points for its place in each list, so being high in both lists wins."""
     points: dict[int, float] = {}
     for ranking in (first, second):
         for place, row in enumerate(ranking, start=1):
@@ -120,12 +95,11 @@ def mix(first: list[int], second: list[int]) -> list[int]:
 
 
 def run_searches(queries: list[str]) -> dict[str, dict[str, list[str]]]:
-    """For every method and query, the ids of the best articles."""
     ids = load_index().ids
     words = {query: by_words(query) for query in queries}
     rankings = {"BM25": words}
     for name, (model, prefix) in EMBEDDERS.items():
-        close = np.vstack([embed(model, [prefix + query for query in queries[start:start + 64]])
+        close = np.vstack([unit_vectors(model, [prefix + query for query in queries[start:start + 64]])
                            for start in range(0, len(queries), 64)]) @ article_vectors(name).T
         meaning = {query: best(row) for query, row in zip(queries, close)}
         rankings[name] = meaning
@@ -133,8 +107,6 @@ def run_searches(queries: list[str]) -> dict[str, dict[str, list[str]]]:
     return {method: {query: [ids[row] for row in rows[:HITS]] for query, rows in found.items()}
             for method, found in rankings.items()}
 
-
-# ---------- the requests and the judge ----------
 
 def ask(name: str, model: str, prompt: str, schema: type[BaseModel]):
     return llm.ask(name, model, [{"role": "user", "content": prompt}], schema, [])
@@ -183,7 +155,8 @@ def main() -> None:
         for (request, article_id), score in zip(to_judge, pool.map(lambda pair: judge(*pair), to_judge)):
             request["scores"][article_id] = score
 
-    useful = [{article_id for article_id, score in request["scores"].items() if score == USEFUL} for request in requests]
+    useful = [{article_id for article_id, score in request["scores"].items() if score == USEFUL_SCORE}
+              for request in requests]
     rows = [row for row, articles in enumerate(useful) if articles]
     data["results"] = {"requests_with_a_useful_article": len(rows), "useful_articles": sum(map(len, useful)),
                        "judged_articles": sum(len(request["scores"]) for request in requests)}

@@ -1,8 +1,3 @@
-"""Test check_claim.
-
-uv run part2_checker.py practice   own claims about 10kGNAD articles. The prompt is tuned only on these.
-uv run part2_checker.py            the exam on LLM-AggreFact. Its texts are never saved or printed.
-"""
 import hashlib
 import json
 import re
@@ -21,11 +16,10 @@ from newsroom.metrics import wilson_interval
 SEED = 42
 PARALLEL_CLAIMS = 8
 WORD_OVERLAP = 0.8
-HIGH_CONFIDENCE = 0.98  # chosen on the practice claims: most mistakes were below it
+HIGH_CONFIDENCE_FROM_PRACTICE = 0.98
 
 TRUE, FALSE = "supported", "unsupported"
 
-# Article id, claim, correct label, and why the claim is here. Every label was checked by reading the article.
 PRACTICE = [
     ("train-4436", "Laut EU-Kommission umfasst das Griechenland-Paket höchstens 86 Milliarden Euro, verteilt über drei "
                    "Jahre.", TRUE, "two sentences combined"),
@@ -79,7 +73,6 @@ PRACTICE = [
     ("train-1035", "Das Urteil zur landesweiten Homo-Ehe fiel im Fall Obergefell gegen Hodges.", FALSE,
      "true but not in the article"),
 
-    # The first prompt got everything above right at once, so these are harder: longer, with one small thing off.
     ("train-7094", "Flowtex verkaufte Bohrgeräte, die es großteils gar nicht gab. Der Schaden lag bei 2,6 Milliarden "
                    "Euro, Schweizer Ermittler beschlagnahmten Werte in zweistelliger Millionenhöhe.", TRUE, "long"),
     ("train-665", "Davutoglu verlegte den Abschuss eines syrischen Hubschraubers ins vergangene Jahr, tatsächlich "
@@ -113,12 +106,11 @@ PRACTICE = [
 
 
 def check_all(pairs: list[tuple[str, str]], calls: list[Call]) -> list[ClaimCheck | None]:
-    """Check (doc, claim) pairs at the same time. None means the call failed after all retries."""
     def check(pair: tuple[str, str]) -> ClaimCheck | None:
         try:
             return check_claim(*pair, calls=calls)
         except BudgetExceeded:
-            raise  # every later claim would fail too, and the result would be worthless
+            raise
         except LLMError:
             return None
 
@@ -127,12 +119,10 @@ def check_all(pairs: list[tuple[str, str]], calls: list[Call]) -> list[ClaimChec
 
 
 def label_of(check: ClaimCheck | None) -> str:
-    """No answer must never let a claim through."""
     return check.label if check else FALSE
 
 
 def share(hits: int, total: int) -> dict[str, Any]:
-    """A share with its 95% Wilson interval. With nothing to count there is no share."""
     return {
         "hits": hits,
         "total": total,
@@ -142,7 +132,6 @@ def share(hits: int, total: int) -> dict[str, Any]:
 
 
 def scores(human: list[str], predicted: list[str]) -> dict[str, Any]:
-    """What matters to an editor, the most important first."""
     pairs = list(zip(human, predicted, strict=True))
     caught = share(pairs.count((FALSE, FALSE)), human.count(FALSE))
     blocked = share(pairs.count((TRUE, FALSE)), human.count(TRUE))
@@ -156,26 +145,23 @@ def scores(human: list[str], predicted: list[str]) -> dict[str, Any]:
 
 
 def confidence_report(human: list[str], checks: list[ClaimCheck | None]) -> dict[str, Any]:
-    """Confidence is useful if the checker is wrong more often when it says it is less sure."""
     answered = [(check.confidence, check.label != h) for h, check in zip(human, checks, strict=True) if check]
-    high = [wrong for confidence, wrong in answered if confidence >= HIGH_CONFIDENCE]
-    low = [wrong for confidence, wrong in answered if confidence < HIGH_CONFIDENCE]
+    high = [wrong for confidence, wrong in answered if confidence >= HIGH_CONFIDENCE_FROM_PRACTICE]
+    low = [wrong for confidence, wrong in answered if confidence < HIGH_CONFIDENCE_FROM_PRACTICE]
     return {
-        "threshold": HIGH_CONFIDENCE,
+        "threshold": HIGH_CONFIDENCE_FROM_PRACTICE,
         "wrong_when_high": share(sum(high), len(high)),
         "wrong_when_low": share(sum(low), len(low)),
     }
 
 
 def overlap_label(doc: str, claim: str) -> str:
-    """A baseline without a model: are most words of the claim somewhere in the source?"""
     source = set(re.findall(r"\w+", doc.lower()))
     words = re.findall(r"\w+", claim.lower())
     return TRUE if sum(word in source for word in words) >= WORD_OVERLAP * len(words) else FALSE
 
 
 def run_facts(calls: list[Call]) -> dict[str, Any]:
-    """The prompt's hash shows that practice and exam used the same prompt."""
     return {
         "model": llm.CHECKER_MODEL,
         "prompt_sha256": hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest(),
@@ -223,10 +209,8 @@ def practice() -> None:
 def exam() -> None:
     dataset = load_dataset("lytang/LLM-AggreFact", split="test")
     cnn = dataset.filter(lambda r: r["dataset"] == "AggreFact-CNN")
-    cnn = cnn.add_column("row", list(range(len(cnn))))  # lets us name a claim without saving its text
+    cnn = cnn.add_column("row", list(range(len(cnn))))
 
-    # Sample A is the one from the task. It has very few false claims, and those matter most to an editor.
-    # So sample B takes all false claims and the same number of true ones.
     false_claims = cnn.filter(lambda r: r["label"] == 0)
     true_claims = cnn.filter(lambda r: r["label"] == 1).shuffle(seed=SEED).select(range(len(false_claims)))
     samples = {

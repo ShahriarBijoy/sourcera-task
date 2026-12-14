@@ -1,7 +1,3 @@
-"""Which classifier? The same 5 folds of the training split for every option. The test split is not used.
-
-uv run part1_options.py
-"""
 import json
 
 import numpy as np
@@ -28,7 +24,6 @@ def svm() -> LinearSVC:
 
 
 def calibrated_svm() -> CalibratedClassifierCV:
-    """An SVM gives scores and no probabilities. Calibration learns a curve from score to probability."""
     return CalibratedClassifierCV(svm(), method="sigmoid", cv=5)
 
 
@@ -36,7 +31,7 @@ def logistic_regression() -> LogisticRegression:
     return _classifier(10.0)
 
 
-OPTIONS = {  # name: (make the classifier, use the character pieces too)
+OPTIONS = {
     "logistic regression, words": (logistic_regression, False),
     OURS: (logistic_regression, True),
     "linear SVM, words": (svm, False),
@@ -49,7 +44,6 @@ OPTIONS = {  # name: (make the classifier, use the character pieces too)
 
 
 def run_fold(texts: np.ndarray, topics: np.ndarray, train: np.ndarray, held_out: np.ndarray) -> dict:
-    """Fit every option on four parts and score it on the fifth."""
     words, pieces = _words(), _pieces()
     word_train, word_test = words.fit_transform(texts[train]), words.transform(texts[held_out])
     both_train = csr_matrix(hstack([word_train, pieces.fit_transform(texts[train])]))

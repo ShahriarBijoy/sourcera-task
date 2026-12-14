@@ -1,4 +1,3 @@
-"""The agent's promises, tested with a fake model. No internet, no saved classifier."""
 import json
 from types import SimpleNamespace
 
@@ -16,7 +15,6 @@ class FakeMessage(SimpleNamespace):
 
 
 def asks_for(*calls):
-    """A model answer that asks for tools: asks_for(("get_article", {"article_id": "train-1"}))."""
     return FakeMessage(content="", tool_calls=[
         {"id": f"call-{i}", "type": "function", "function": {"name": name, "arguments": json.dumps(arguments)}}
         for i, (name, arguments) in enumerate(calls)
@@ -41,7 +39,6 @@ THREE = [("train-1", "eins"), ("train-1", "zwei"), ("train-1", "drei")]
 
 @pytest.fixture
 def fake(monkeypatch):
-    """Scripted research answers, drafts and rewrites. A text with "falsch" fails the check."""
     script = SimpleNamespace(research=[], drafts=[], rewrites=[], asked=[], checked=[], cost=0.0)
 
     def chat(name, model, messages, calls, **_):
@@ -79,7 +76,7 @@ def test_normal_run_is_covered_and_every_bullet_is_checked(fake):
 
 
 def test_endless_research_stops_and_the_agent_still_writes(fake):
-    fake.research = [asks_for(open_("train-1")), asks_for(SEARCH)]  # the last answer repeats forever
+    fake.research = [asks_for(open_("train-1")), asks_for(SEARCH)]
     fake.drafts = [make_draft(*THREE)]
     briefing, _ = agent.write_briefing("Frage")
     assert briefing.trace.rounds == agent.MAX_ROUNDS
@@ -121,7 +118,7 @@ def test_bad_bullet_is_rewritten_once_then_dropped_and_listed(fake):
     assert [d.text for d in briefing.dropped] == ["immer noch falsch"]
     assert briefing.dropped[0].reason == "steht nicht da"
     assert briefing.status == "partly_covered"
-    assert len(versions) == 5  # both wordings are kept for the hand check
+    assert len(versions) == 5
 
 
 def test_good_rewrite_is_checked_again_and_released(fake):
@@ -180,7 +177,7 @@ def test_crash_during_the_check_releases_nothing(fake, monkeypatch):
     fake.drafts = [make_draft(*THREE)]
     briefing, _ = agent.write_briefing("Frage")
     assert briefing.status == "failed" and briefing.bullets == []
-    assert (briefing.trace.model_calls, briefing.trace.rounds) == (3, 2)  # the cost of a failed run is still reported
+    assert (briefing.trace.model_calls, briefing.trace.rounds) == (3, 2)
 
 
 def test_broken_tool_arguments_do_not_crash_the_run(fake):
@@ -194,7 +191,7 @@ def test_broken_tool_arguments_do_not_crash_the_run(fake):
 
 def test_no_second_look_after_the_last_round(fake):
     searches = [asks_for(SEARCH)] * (agent.MAX_ROUNDS - 2)
-    fake.research = [asks_for(open_("train-1")), *searches, DONE]  # DONE comes in the very last round
+    fake.research = [asks_for(open_("train-1")), *searches, DONE]
     fake.drafts = [make_draft(*THREE, coverage="partial", missing="x")]
     briefing, _ = agent.write_briefing("Frage")
     assert briefing.trace.rounds == agent.MAX_ROUNDS
@@ -205,9 +202,10 @@ def test_no_second_look_after_the_last_round(fake):
 def test_a_rejected_wording_gets_no_second_chance(fake, rewrite):
     fake.research = [asks_for(open_("train-1")), DONE]
     fake.drafts = [make_draft(*THREE, ("train-1", "falsch"))]
-    fake.rewrites = [rewrite]  # empty or unchanged
-    briefing, _ = agent.write_briefing("Frage")
+    fake.rewrites = [rewrite]
+    briefing, versions = agent.write_briefing("Frage")
     assert fake.checked.count("falsch") == 1
+    assert len(versions) == 4
     assert [d.text for d in briefing.dropped] == ["falsch"]
 
 

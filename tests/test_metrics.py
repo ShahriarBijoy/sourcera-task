@@ -4,7 +4,6 @@ from newsroom.metrics import accuracy, bootstrap_interval, macro_f1, smallest_wi
 
 
 def test_macro_f1_counts_every_topic_the_same():
-    # Topic a: F1 = 6/7. Topic b is never found: F1 = 0. Accuracy hides that, macro-F1 does not.
     truth, predicted = ["a", "a", "a", "b"], ["a", "a", "a", "a"]
     assert accuracy(truth, predicted) == 0.75
     assert macro_f1(truth, predicted) == pytest.approx((6 / 7 + 0) / 2)

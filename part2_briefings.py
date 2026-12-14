@@ -1,4 +1,3 @@
-"""Part 2: run the six requests, or one of your own: uv run part2_briefings.py "Your question" """
 import json
 import sys
 from dataclasses import asdict
@@ -12,9 +11,7 @@ REQUESTS = {
     "2-heta": "Hypo Alpe Adria und Heta: Wie ist der Stand der Abwicklung?",
     "3-wahl": "Bundespräsidentenwahl: Wer sind die Kandidaten und wie verlief die Wahl?",
     "4-chatgpt": "Wie hat ChatGPT die Arbeit in Redaktionen verändert?",
-    # Own choice 1: an English question to a German archive.
     "5-panama": "What did the Panama Papers reveal, and what did they mean for Austria?",
-    # Own choice 2, a trap: every model knows the answer, but the archive ends before the vote.
     "6-brexit": "Wie ging das Brexit-Referendum im Juni 2016 aus?",
 }
 FOLDER = ROOT / "results" / "briefings"
@@ -32,7 +29,6 @@ def show(briefing: Briefing) -> None:
 
 
 def main() -> None:
-    # Load everything slow first, so the measured time is the agent's and not the disk's.
     load_index()
     load_article_topics()
 
@@ -42,7 +38,7 @@ def main() -> None:
         return
 
     FOLDER.mkdir(parents=True, exist_ok=True)
-    wordings = []  # every wording the agent tried, also the rejected ones: the hand check needs both
+    wordings = []
     for name, request in REQUESTS.items():
         briefing, versions = write_briefing(request)
         (FOLDER / f"{name}.json").write_text(briefing.model_dump_json(indent=2), encoding="utf-8")
