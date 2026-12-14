@@ -23,6 +23,7 @@ To ask your own question: `uv run part2_briefings.py "Your question"`
 |---|---|
 | `uv run pytest` | 53 tests, no key and no internet needed |
 | `uv run part1_options.py` | compares the classifiers, about 10 minutes |
+| `uv run part2_search_options.py` | compares BM25, embeddings and hybrid search, about 15 cents |
 | `uv run part2_checker.py` | tests the checker, about 4 cents. Needs an `HF_TOKEN` in `.env` and the accepted terms of [LLM-AggreFact](https://huggingface.co/datasets/lytang/LLM-AggreFact) |
 | `uv run part2_handcheck.py score` | counts the hand check |
 
@@ -106,6 +107,28 @@ Macro-F1 in 5-fold cross-validation on the training split:
 
 The agent needs a confidence for its search filter. Logistic regression gives one directly, while an SVM needs an extra calibration step. The calibrated SVM with pieces is .006 better, but compared with the baseline it changes two things at once, and the task allowed one improvement.
 
+### Part 2: why BM25, and what I would use in production
+
+While I was studying this topic, I was curious whether embeddings would find more. So I tried both, and the two together, on 50 requests. The table shows the share of the useful articles that each search found, with 6 results per search:
+
+| | BM25 (used here) | Embeddings (BGE-M3) | Hybrid: both together |
+|---|---|---|---|
+| **Three short German searches, like my agent** | **86%** | 81% | 85% |
+| One question in German | 73% | 74% | 74% |
+| One question in English | 35% | **73%** | 68% |
+| English questions with nothing useful found | 21 of 50 | 0 of 50 | 1 of 50 |
+
+For this agent I see no clear difference, because it turns every request into short German searches. So I kept the simplest one.
+
+**In production I would definitely use hybrid search with embeddings.** The reason: people will also ask in other languages, and BM25 alone found nothing useful for 21 of the 50 English questions.
+
+<details>
+<summary>How I tested this</summary>
+
+Claude Haiku wrote the requests from 50 random articles. GPT-6 Luna scored the 2,020 articles that any search found, without knowing which search found them. No person checked these scores. A second embedder, Qwen3-Embedding-8B, gave the same picture. The code is in `part2_search_options.py`, the requests and scores are in `results/search_options.json`. A second run moved the shares by less than one point.
+
+</details>
+
 ### Part 2: checker
 
 The checker catches about two of three false claims. The 100 claims from the task hold only 8 false ones, too few to measure that. So I added a balanced sample: all 57 false claims of the same subset and 57 true ones.
@@ -141,7 +164,7 @@ The checker caught both wrong bullets and blocked one good one. On my first, bli
 | Mine: Panama Papers and Austria | partly covered | 3 | 2 | 1.0 cents | 20 s |
 | Mine: Brexit result, not in the archive | not covered | 0 | 0 | 0.4 cents | 11 s |
 
-All model calls for this project cost about 1 USD. I improved the prompts while looking at these six requests, so they are examples and not a test.
+All model calls for this project cost about 1.65 USD, and 0.65 USD of that was the search comparison. I improved the prompts while looking at these six requests, so they are examples and not a test.
 
 ## Where the agent fails
 
@@ -166,6 +189,7 @@ With one more week I would:
 2. Find the date of each article. Two articles give 33,000 and 53,000 VW owners in the same claim, and the agent cannot tell which is newer.
 3. Label German claims by hand. The checker was tested in English, but most bullets are German.
 4. Check each fact in a bullet separately, to catch more than 37 of 57.
+5. Add embeddings next to BM25 (hybrid search), so that an English question finds its articles without being turned into German first.
 
 ## AI tools
 
@@ -177,4 +201,4 @@ I checked the output with 53 automatic tests, a second full run of Part 1 that g
 
 ## How long it took
 
-Around 2 hours. Afterwards I tested more options locally: the full classifier comparison, repeat runs of the checker and a bigger checker model.
+Around 2 hours. Afterwards I tested more options locally: the full classifier comparison, the search comparison, repeat runs of the checker and a bigger checker model.
