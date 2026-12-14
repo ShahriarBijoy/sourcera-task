@@ -1,0 +1,407 @@
+[
+  {
+    "request": "1-vw",
+    "bullet": 0,
+    "article_id": "train-2126",
+    "text": "Volkswagen hat Dieselfahrzeuge mit manipulierter Abgassoftware ausgestattet; in Österreich sind laut VCÖ rund 363.000 Fahrzeuge betroffen.",
+    "check": {
+      "label": "unsupported",
+      "confidence": 0.98,
+      "evidence": [
+        "Von der Affäre um manipulierte Abgaswerte bei VW-Dieselautos seien in Österreich vorsichtig geschätzt 363.000 Fahrzeuge betroffen.",
+        "Wien – Im Abgasskandal bei Volkswagen haben zwei grüne Abgeordnete aus Österreich Anzeige bei der Staatsanwaltschaft Salzburg eingebracht.",
+        "Auch dem Verkehrsclub Österreich (VCÖ) dauert der Zeitplan für die Pkw-Nachrüstungen, die der Volkswagen-Konzern angekündigt hat, viel zu lange."
+      ],
+      "problem": "Die Quelle nennt manipulierte Abgaswerte, nicht ausdrücklich manipulierte Software, und schreibt die Schätzung von 363.000 betroffenen Fahrzeugen nicht dem VCÖ zu."
+    }
+  },
+  {
+    "request": "1-vw",
+    "bullet": 1,
+    "article_id": "train-6331",
+    "text": "Der VKI sammelt in Österreich Anmeldungen für ein Verfahren in den Niederlanden; mehr als 33.000 VW-Kunden haben sich bereits angemeldet.",
+    "check": {
+      "label": "supported",
+      "confidence": 0.99,
+      "evidence": [
+        "Wien – Mehr als 33.000 Volkswagen-Kunden haben sich in Österreich bisher für ein Sammelverfahren angemeldet, mit dem der Verein für Konsumenteninformation (VKI) in den Niederlanden vor Gericht ziehen will."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "1-vw",
+    "bullet": 2,
+    "article_id": "train-6390",
+    "text": "VW-Chef Matthias Müller hat allen EU-Finanzministern geschrieben und will mögliche Steuernachzahlungen übernehmen.",
+    "check": {
+      "label": "supported",
+      "confidence": 0.98,
+      "evidence": [
+        "VW-Chef Matthias Müller hat einen Brief an alle 28 EU-Finanzminister geschrieben.",
+        "In dem Schreiben, dass der Deutschen Presseagentur dpa vorliegt, heißt es wortwörtlich: Der Volkswagen Konzern wird dafür einstehen, dass etwaige Mehrsteuern ausgeglichen werden.",
+        "Müller bittet die Finanzminister, mögliche Steuernachzahlungen dem Konzern direkt in Rechnung zu stellen, auch wenn das mit organisatorischem Aufwand verbunden wäre."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "1-vw",
+    "bullet": 3,
+    "article_id": "train-2126",
+    "text": "Zwei grüne Abgeordnete haben in Salzburg Anzeige erstattet; der VCÖ nennt die lange Nachrüstungsdauer eine Verhöhnung.",
+    "check": {
+      "label": "supported",
+      "confidence": 0.99,
+      "evidence": [
+        "Wien – Im Abgasskandal bei Volkswagen haben zwei grüne Abgeordnete aus Österreich Anzeige bei der Staatsanwaltschaft Salzburg eingebracht.",
+        "Dieses Schneckentempo ist eine Verhöhnung aller Betroffenen und geht auf Kosten der Gesundheit der Bevölkerung, kritisierte der VCÖ am Freitag."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "1-vw",
+    "bullet": 4,
+    "article_id": "train-6390",
+    "text": "In Österreich wird CO2 über die Normverbrauchsabgabe besteuert, die vom Händler eingehoben wird, der meist im VW-Besitz ist.",
+    "check": {
+      "label": "unsupported",
+      "confidence": 0.98,
+      "evidence": [
+        "In Österreich erfolgt die Besteuerung des CO2-Ausstoßes über die Normverbrauchsabgabe (NoVA).",
+        "Diese wird vom Autohändler eingehoben, der daher auch abgabenpflichtig ist – im Falle einer Steuernachzahlung ist daher der Händler der Ansprechpartner für die Finanzbehörden.",
+        "Rund 60 Prozent der VW-Händler in Österreich stehen aber ohnehin im Besitz des deutschen Autokonzerns."
+      ],
+      "problem": "The source says around 60 percent of VW dealers in Austria are owned by VW, not that dealers are usually VW-owned."
+    }
+  },
+  {
+    "request": "1-vw",
+    "bullet": 0,
+    "article_id": "train-2126",
+    "text": "Im Abgasskandal sind in Österreich vorsichtig geschätzt 363.000 VW-Dieselfahrzeuge mit manipulierten Abgaswerten betroffen.",
+    "check": {
+      "label": "supported",
+      "confidence": 0.97,
+      "evidence": [
+        "Von der Affäre um manipulierte Abgaswerte bei VW-Dieselautos seien in Österreich vorsichtig geschätzt 363.000 Fahrzeuge betroffen."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "1-vw",
+    "bullet": 4,
+    "article_id": "train-6390",
+    "text": "In Österreich wird CO2 über die Normverbrauchsabgabe besteuert, die vom Händler eingehoben wird; rund 60 Prozent der VW-Händler gehören dem Konzern.",
+    "check": {
+      "label": "supported",
+      "confidence": 1.0,
+      "evidence": [
+        "In Österreich erfolgt die Besteuerung des CO2-Ausstoßes über die Normverbrauchsabgabe (NoVA).",
+        "Diese wird vom Autohändler eingehoben, der daher auch abgabenpflichtig ist – im Falle einer Steuernachzahlung ist daher der Händler der Ansprechpartner für die Finanzbehörden.",
+        "Rund 60 Prozent der VW-Händler in Österreich stehen aber ohnehin im Besitz des deutschen Autokonzerns."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "2-heta",
+    "bullet": 0,
+    "article_id": "train-4989",
+    "text": "Die Heta ist die Abbaueinheit der Hypo Alpe Adria, und die Finanzmarktaufsicht FMA ist ihre Abwicklungsbehörde.",
+    "check": {
+      "label": "unsupported",
+      "confidence": 0.99,
+      "evidence": [
+        "Der erste Abwicklungsschritt erfolgte am 1. März 2015: Da landete die Abwicklungsgesellschaft Heta Asset Resolution AG im BaSAG und damit unter den Fittichen der Abwicklungsbehörde FMA.",
+        "Die Gesamtverbindlichkeiten der Heta gibt die FMA mit 17,6 Mrd. Euro an, das Vermögen der Abbaueinheit mit 9,6 Milliarden –  macht eine rechnerische Überschuldung von acht Milliarden."
+      ],
+      "problem": "Die Quelle bezeichnet Heta als Abwicklungsgesellschaft, aber nicht als Abbaueinheit der Hypo Alpe Adria."
+    }
+  },
+  {
+    "request": "2-heta",
+    "bullet": 1,
+    "article_id": "train-4989",
+    "text": "Die FMA hat am Sonntag einen Schuldenschnitt verfügt: Die Gläubiger müssen auf 53,98 Prozent ihrer Forderungen verzichten.",
+    "check": {
+      "label": "supported",
+      "confidence": 1.0,
+      "evidence": [
+        "Die FMA hat am Sonntag einen Schuldenschnitt über 6,4 Milliarden Euro verfügt.",
+        "Um 16 Uhr hat Heta-Abwicklerin FMA ihren Mandatsbescheid erlassen, der die Gläubigerbeteiligung (Bail-in) samt Schuldenschnitt vorsieht.",
+        "Die Eckpunkte der auf Homepage der Finanzmarktaufsicht (FMA) veröffentlichten Entscheidung: Die Gläubiger müssen auf 53,98 Prozent ihrer Forderungen verzichten."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "2-heta",
+    "bullet": 2,
+    "article_id": "train-4989",
+    "text": "Alle Zinsen ab März 2015 sind gestrichen, und alle Anleihen werden Ende 2023 fällig.",
+    "check": {
+      "label": "supported",
+      "confidence": 0.99,
+      "evidence": [
+        "Dritter Punkt im Abwicklungspaket: Gestrichen sind auch alle Zinsen ab März 2015, als die Heta zum Abwicklungsfall gemäß Bankensanierungs- und Abwicklungsgesetzes (BaSAG) wurde.",
+        "Zudem werden die Forderungen vereinheitlicht: Die Fälligkeiten aller Anleihen werden erstreckt; die Forderungen werden Ende 2023 fällig."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "2-heta",
+    "bullet": 3,
+    "article_id": "train-5098",
+    "text": "Kärntens Landeshauptmann Kaiser hält nur eine Annäherung für zielführend, die von allen Gläubigern sowie von Land und Bund angenommen wird.",
+    "check": {
+      "label": "supported",
+      "confidence": 0.99,
+      "evidence": [
+        "Allerdings hält er nur eine völlig klare Annäherung für zielführend.",
+        "Was er damit meint, erklärte er dem STANDARD am Dienstag so: Ein Angebot, bei dem klar ist, dass es von hundert Prozent der Gläubiger sowie von Land und Bund angenommen wird."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "2-heta",
+    "bullet": 4,
+    "article_id": "train-8823",
+    "text": "Österreich würde 1,23 Milliarden Euro an Bayern zahlen; der Generalvergleich wird laut Bericht noch geprüft.",
+    "check": {
+      "label": "supported",
+      "confidence": 0.99,
+      "evidence": [
+        "BayernLB und Heta sowie die Griss-Kommission II und die FMA als Abwicklerin, prüfen immer noch den Generalvergleich, den Freistaat Bayern und Republik schließen wollen.",
+        "Wie berichtet würde Österreich 1,23 Mrd. Euro nach Bayern zahlen, dafür würden alle anhängigen Verfahren beendet."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "2-heta",
+    "bullet": 0,
+    "article_id": "train-4989",
+    "text": "Die Heta ist die Abwicklungsgesellschaft, und die Finanzmarktaufsicht FMA ist ihre Abwicklungsbehörde.",
+    "check": {
+      "label": "unsupported",
+      "confidence": 0.97,
+      "evidence": [
+        "Der erste Abwicklungsschritt erfolgte am 1. März 2015: Da landete die Abwicklungsgesellschaft Heta Asset Resolution AG im BaSAG und damit unter den Fittichen der Abwicklungsbehörde FMA.",
+        "Um 16 Uhr hat Heta-Abwicklerin FMA ihren Mandatsbescheid erlassen, der die Gläubigerbeteiligung (Bail-in) samt Schuldenschnitt vorsieht."
+      ],
+      "problem": "The source identifies Heta Asset Resolution AG as the company being wound down, not as the winding-down company itself."
+    }
+  },
+  {
+    "request": "3-wahl",
+    "bullet": 0,
+    "article_id": "train-68",
+    "text": "Österreich wählt einen neuen Bundespräsidenten; in der ersten Runde lagen Norbert Hofer (FPÖ) und Alexander Van der Bellen vorne.",
+    "check": {
+      "label": "supported",
+      "confidence": 0.97,
+      "evidence": [
+        "Wien – FPÖ-Generalsekretär Herbert Kickl sieht im Ausgang der ersten Runde der Präsidentenwahl ein sensationelles Ergebnis für Norbert Hofer und ein historisches Ergebnis für die FPÖ.",
+        "Als die ORF-Übertragung auf der Videowall Platz zwei für Van der Bellen anzeigte, brandete in dessen Wahlzentrale im Palais Schönburg in Wien-Wieden Jubel auf.",
+        "Alexander Van der Bellens Wahlkampfmanager Lothar Lockl erklärte am Sonntag, die ersten Ergebnisse und Trends seien für ihn ein Schock gewesen, aber die Bundespräsidentenwahl wird am 22. Mai entschieden."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "3-wahl",
+    "bullet": 1,
+    "article_id": "train-68",
+    "text": "Die Kandidaten waren neben Hofer und Van der Bellen unter anderem Irmgard Griss, Rudolf Hundstorfer (SPÖ), Andreas Khol (ÖVP) und Richard Lugner.",
+    "check": {
+      "label": "supported",
+      "confidence": 0.99,
+      "evidence": [
+        "SPÖ räumt \"schmerzliche Niederlage ein\" – Griss-Wahlkampfmanager Tesselaar sieht \"auf jeden Fall historisches Ergebnis\".",
+        "Dass Rudolf Hundstorfer (SPÖ) und Andreas Khol (ÖVP) schwere Niederlagen erlitten, führt FPÖ-Generalsekretär Kickl auf den fatalen Kurs der Regierung zurück.",
+        "Das Wahlkampfteam rund um die unabhängige Kandidatin Irmgard Griss will erst einmal das Ergebnis der Wahlkarten sowie der Briefwahl abwarten, bevor es ein endgültiges Resümee zieht.",
+        "Richard Lugner machte die Umfragen und den Dreikampf für sein Abschneiden verantwortlich."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "3-wahl",
+    "bullet": 2,
+    "article_id": "train-6881",
+    "text": "Im ersten Wahlgang erhielt Hofer 35,1 Prozent, Van der Bellen 21,3 Prozent; Hofer galt danach als Favorit.",
+    "check": {
+      "label": "supported",
+      "confidence": 1.0,
+      "evidence": [
+        "Nach dem ersten Wahlgang war Hofer Favorit für die Stichwahl.",
+        "35,1 Prozent hatte der FPÖ-Kandidat erhalten, lediglich 21,3 Prozent Alexander Van der Bellen."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "3-wahl",
+    "bullet": 3,
+    "article_id": "train-243",
+    "text": "Hofer-Wähler nannten vor allem sein gutes Auftreten; Van der Bellen-Wähler wollten vor allem Hofer verhindern.",
+    "check": {
+      "label": "supported",
+      "confidence": 0.99,
+      "evidence": [
+        "Stärkeres Wahlmotiv für Norbert Hofer war nur sein gutes Auftreten.",
+        "Die Wähler Alexander Van der Bellens wollten in erster Linie Norbert Hofer verhindern und gegen rechts stimmen."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "3-wahl",
+    "bullet": 4,
+    "article_id": "train-8254",
+    "text": "Van der Bellen gewann die Stichwahl mit 50,35 Prozent gegen Hofer mit 49,64 Prozent; die Wahlbeteiligung lag bei 72,7 Prozent.",
+    "check": {
+      "label": "supported",
+      "confidence": 0.99,
+      "evidence": [
+        "Van der Bellen erreichte 50,35 Prozent der Stimmen, Hofer 49,64 Prozent – Innenminister Sobotka gibt Pressekonferenz.",
+        "Van der Bellen erreichte 50,35 Prozent der Stimmen, Hofer 49,64 Prozent.",
+        "Die Wahlbeteiligung 72, 7 Prozent."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "5-panama",
+    "bullet": 0,
+    "article_id": "train-7041",
+    "text": "The Panama Papers are leaked internal documents of the Panamanian law firm Mossack Fonseca, which set up offshore shell companies for foreign clients.",
+    "check": {
+      "label": "unsupported",
+      "confidence": 0.91,
+      "evidence": [
+        "Rund elf Millionen interne Dokumente der Kanzlei hat eine anonyme Quelle der Süddeutschen Zeitung zugespielt.",
+        "Die Kanzlei ist spezialisiert darauf, für ausländische Kunden diskrete Unternehmensgründungen durchzuführen.",
+        "In den meisten Fällen handelt es sich dabei um Briefkastenfirmen, die keine wirtschaftliche Tätigkeit ausüben."
+      ],
+      "problem": "The source says the firm specializes in discreet company formations for foreign clients, usually shell companies; it does not specifically say it set them up offshore."
+    }
+  },
+  {
+    "request": "5-panama",
+    "bullet": 1,
+    "article_id": "train-7041",
+    "text": "The leak reportedly shows the real owners of shell companies, including politicians, sports stars and banks' clients, and the firm helped hide ownership.",
+    "check": {
+      "label": "unsupported",
+      "confidence": 0.97,
+      "evidence": [
+        "Mithilfe des Datenleaks lässt sich in hunderten Fällen zeigen, wer die wahren Eigentümer der Briefkastenfirmen sind, aber auch wer dabei half, sie einzurichten.",
+        "Antwort: In den Leaks taucht der Name von Politikern wie dem isländischen Premierminister Sigmundur ebenso auf, wie jener des Fußballstars Lionel Messi.",
+        "Daher tauchen auch die Namen vieler Kreditinstitute wie der deutschen Commerzbank oder der dänischen Nordea in den Dokumenten auf, weil sie Kunden beim Vermögenstransfer nach Panama behilflich waren.",
+        "Mossack Fonseca hilft dabei die Eigentümer dieser Gesellschaften zu verschleiern und setzt Strohmänner ein."
+      ],
+      "problem": "The source mentions politicians and Lionel Messi, and banks that helped customers transfer assets, but does not say the leak identified sports stars or banks’ clients as real owners of shell companies."
+    }
+  },
+  {
+    "request": "5-panama",
+    "bullet": 2,
+    "article_id": "train-3339",
+    "text": "The Austrian Financial Market Authority (FMA) said it is examining Raiffeisen Bank International and Hypo Vorarlberg for compliance with anti-money-laundering rules.",
+    "check": {
+      "label": "supported",
+      "confidence": 0.99,
+      "evidence": [
+        "Von der heimischen Finanzmarktaufsicht (FMA) hieß es am Montag, sie prüfe die Raiffeisenbank International (RBI), sowie die Hypo Vorarlberg.:  Wir werden bei jeder dieser Banken eine anlassbezogene Vorortprüfung durchführen um zu überprüfen, ob in diesen genannten Fällen die Organisationspflicht zur Prävention von Geldwäsche eingehalten wurde, sagte FMA-Sprecher Klaus Grubelnik."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "5-panama",
+    "bullet": 3,
+    "article_id": "train-3339",
+    "text": "Raiffeisen and Hypo Vorarlberg say they followed the law and that offshore business is not illegal; Hypo says it is withdrawing from offshore business.",
+    "check": {
+      "label": "unsupported",
+      "confidence": 0.98,
+      "evidence": [
+        "Beide Banken betonen, sich an die Gesetze gehalten zu haben.",
+        "Die Banken verweisen darauf, dass Offshore-Geschäfte nicht verboten seien.",
+        "Generell gilt: Der Besitz einer solchen Offshore-Firma ist für sich nicht illegal, schreibt die Süddeutsche, die bei dieser Enthüllung federführend ist.",
+        "Landeshauptmann Markus Wallner (ÖVP) als Eigentümervertreter unterstrich, dass sich die Bank ganz aus dem Offshore-Bereich zurückziehen werde."
+      ],
+      "problem": "The source says offshore firms are not illegal in themselves, not that all offshore business is legal; the rest of the claim is supported."
+    }
+  },
+  {
+    "request": "5-panama",
+    "bullet": 4,
+    "article_id": "train-1243",
+    "text": "Austria's existing CSI Offshore Leaks unit, about ten people, will work through the newly published data, according to the Finance Ministry.",
+    "check": {
+      "label": "supported",
+      "confidence": 0.99,
+      "evidence": [
+        "Hier wird sich der Arbeitsaufwand für die schon seit 2013 bestehende CSI Offshore Leaks wohl deutlich erhöhen.",
+        "Die aus rund zehn Personen bestehende Einheit werde die nun zur Verfügung gestellten Daten abarbeiten, wie ein Sprecher des Finanzministeriums erklärte."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "5-panama",
+    "bullet": 0,
+    "article_id": "train-7041",
+    "text": "The Panama Papers are about 11 million leaked internal documents of the Panamanian law firm Mossack Fonseca, which specializes in discreet company formations for foreign clients, mostly shell companies.",
+    "check": {
+      "label": "supported",
+      "confidence": 0.99,
+      "evidence": [
+        "Rund elf Millionen interne Dokumente der Kanzlei hat eine anonyme Quelle der Süddeutschen Zeitung zugespielt.",
+        "Antwort: Im Zentrum der Affäre steht die panamaische Anwaltskanzlei Mossack Fonseca.",
+        "Die Kanzlei ist spezialisiert darauf, für ausländische Kunden diskrete Unternehmensgründungen durchzuführen.",
+        "In den meisten Fällen handelt es sich dabei um Briefkastenfirmen, die keine wirtschaftliche Tätigkeit ausüben."
+      ],
+      "problem": ""
+    }
+  },
+  {
+    "request": "5-panama",
+    "bullet": 1,
+    "article_id": "train-7041",
+    "text": "The leak shows the real owners of shell companies, including politicians and the firm's help in hiding ownership, and names politicians such as Iceland's prime minister and Lionel Messi.",
+    "check": {
+      "label": "unsupported",
+      "confidence": 0.99,
+      "evidence": [
+        "Antwort: In den Leaks taucht der Name von Politikern wie dem isländischen Premierminister Sigmundur ebenso auf, wie jener des Fußballstars Lionel Messi.",
+        "Mithilfe des Datenleaks lässt sich in hunderten Fällen zeigen, wer die wahren Eigentümer der Briefkastenfirmen sind, aber auch wer dabei half, sie einzurichten.",
+        "Mossack Fonseca hilft dabei die Eigentümer dieser Gesellschaften zu verschleiern und setzt Strohmänner ein."
+      ],
+      "problem": "The claim presents Lionel Messi as a politician, while the source identifies him as a football star."
+    }
+  },
+  {
+    "request": "5-panama",
+    "bullet": 3,
+    "article_id": "train-3339",
+    "text": "Raiffeisen and Hypo Vorarlberg say they followed the law, and offshore firms are not illegal in themselves; Hypo says it will withdraw from offshore business.",
+    "check": {
+      "label": "unsupported",
+      "confidence": 0.99,
+      "evidence": [
+        "Landeshauptmann Markus Wallner (ÖVP) als Eigentümervertreter unterstrich, dass sich die Bank ganz aus dem Offshore-Bereich zurückziehen werde.",
+        "Beide Banken betonen, sich an die Gesetze gehalten zu haben.",
+        "Generell gilt: Der Besitz einer solchen Offshore-Firma ist für sich nicht illegal, schreibt die Süddeutsche, die bei dieser Enthüllung federführend ist."
+      ],
+      "problem": "The source attributes the withdrawal plan to Vorarlberg’s governor as the bank’s owner representative, not to Hypo itself."
+    }
+  }
+]

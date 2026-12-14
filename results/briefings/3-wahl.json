@@ -1,0 +1,211 @@
+{
+  "request": "Bundespräsidentenwahl: Wer sind die Kandidaten und wie verlief die Wahl?",
+  "status": "covered",
+  "bullets": [
+    {
+      "text": "Österreich wählt einen neuen Bundespräsidenten; in der ersten Runde lagen Norbert Hofer (FPÖ) und Alexander Van der Bellen vorne.",
+      "article_ids": [
+        "train-68"
+      ],
+      "confidence": 0.97,
+      "evidence": [
+        "Wien – FPÖ-Generalsekretär Herbert Kickl sieht im Ausgang der ersten Runde der Präsidentenwahl ein sensationelles Ergebnis für Norbert Hofer und ein historisches Ergebnis für die FPÖ.",
+        "Als die ORF-Übertragung auf der Videowall Platz zwei für Van der Bellen anzeigte, brandete in dessen Wahlzentrale im Palais Schönburg in Wien-Wieden Jubel auf.",
+        "Alexander Van der Bellens Wahlkampfmanager Lothar Lockl erklärte am Sonntag, die ersten Ergebnisse und Trends seien für ihn ein Schock gewesen, aber die Bundespräsidentenwahl wird am 22. Mai entschieden."
+      ]
+    },
+    {
+      "text": "Die Kandidaten waren neben Hofer und Van der Bellen unter anderem Irmgard Griss, Rudolf Hundstorfer (SPÖ), Andreas Khol (ÖVP) und Richard Lugner.",
+      "article_ids": [
+        "train-68"
+      ],
+      "confidence": 0.99,
+      "evidence": [
+        "SPÖ räumt \"schmerzliche Niederlage ein\" – Griss-Wahlkampfmanager Tesselaar sieht \"auf jeden Fall historisches Ergebnis\".",
+        "Dass Rudolf Hundstorfer (SPÖ) und Andreas Khol (ÖVP) schwere Niederlagen erlitten, führt FPÖ-Generalsekretär Kickl auf den fatalen Kurs der Regierung zurück.",
+        "Das Wahlkampfteam rund um die unabhängige Kandidatin Irmgard Griss will erst einmal das Ergebnis der Wahlkarten sowie der Briefwahl abwarten, bevor es ein endgültiges Resümee zieht.",
+        "Richard Lugner machte die Umfragen und den Dreikampf für sein Abschneiden verantwortlich."
+      ]
+    },
+    {
+      "text": "Im ersten Wahlgang erhielt Hofer 35,1 Prozent, Van der Bellen 21,3 Prozent; Hofer galt danach als Favorit.",
+      "article_ids": [
+        "train-6881"
+      ],
+      "confidence": 1.0,
+      "evidence": [
+        "Nach dem ersten Wahlgang war Hofer Favorit für die Stichwahl.",
+        "35,1 Prozent hatte der FPÖ-Kandidat erhalten, lediglich 21,3 Prozent Alexander Van der Bellen."
+      ]
+    },
+    {
+      "text": "Hofer-Wähler nannten vor allem sein gutes Auftreten; Van der Bellen-Wähler wollten vor allem Hofer verhindern.",
+      "article_ids": [
+        "train-243"
+      ],
+      "confidence": 0.99,
+      "evidence": [
+        "Stärkeres Wahlmotiv für Norbert Hofer war nur sein gutes Auftreten.",
+        "Die Wähler Alexander Van der Bellens wollten in erster Linie Norbert Hofer verhindern und gegen rechts stimmen."
+      ]
+    },
+    {
+      "text": "Van der Bellen gewann die Stichwahl mit 50,35 Prozent gegen Hofer mit 49,64 Prozent; die Wahlbeteiligung lag bei 72,7 Prozent.",
+      "article_ids": [
+        "train-8254"
+      ],
+      "confidence": 0.99,
+      "evidence": [
+        "Van der Bellen erreichte 50,35 Prozent der Stimmen, Hofer 49,64 Prozent – Innenminister Sobotka gibt Pressekonferenz.",
+        "Van der Bellen erreichte 50,35 Prozent der Stimmen, Hofer 49,64 Prozent.",
+        "Die Wahlbeteiligung 72, 7 Prozent."
+      ]
+    }
+  ],
+  "dropped": [],
+  "missing": "",
+  "trace": {
+    "tool_calls": [
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Bundespräsidentenwahl Kandidaten"
+        },
+        "result": "6 hits: train-5333, train-150, train-4115, train-8599, train-243, train-7287",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Bundespräsidentenwahl Stichwahl Van der Bellen Hofer"
+        },
+        "result": "6 hits: train-6881, train-8562, train-7287, train-6610, train-68, train-243",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-68"
+        },
+        "result": "910 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-6881"
+        },
+        "result": "185 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-5333"
+        },
+        "result": "420 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-243"
+        },
+        "result": "136 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Van der Bellen gewinnt Stichwahl Briefwahl"
+        },
+        "result": "6 hits: train-8254, train-2612, test-307, train-8562, train-68, train-6610",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-8562"
+        },
+        "result": "328 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Erstwahlgang Ergebnis Griss Hundstorfer Khol Prozent"
+        },
+        "result": "6 hits: test-113, train-4022, train-6881, train-4844, train-68, train-7129",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Präsidentenwahl vorläufiges Endergebnis Lugner Prozent"
+        },
+        "result": "6 hits: test-232, test-463, train-7499, train-68, train-670, train-8254",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-8254"
+        },
+        "result": "351 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-8254",
+          "claim": "Van der Bellen gewann die Stichwahl mit 50,35 Prozent gegen Hofer mit 49,64 Prozent; die Wahlbeteiligung lag bei 72,7 Prozent."
+        },
+        "result": "supported (0.99)",
+        "seconds": 0.93
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-243",
+          "claim": "Hofer-Wähler nannten vor allem sein gutes Auftreten; Van der Bellen-Wähler wollten vor allem Hofer verhindern."
+        },
+        "result": "supported (0.99)",
+        "seconds": 0.94
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-68",
+          "claim": "Die Kandidaten waren neben Hofer und Van der Bellen unter anderem Irmgard Griss, Rudolf Hundstorfer (SPÖ), Andreas Khol (ÖVP) und Richard Lugner."
+        },
+        "result": "supported (0.99)",
+        "seconds": 1.04
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-6881",
+          "claim": "Im ersten Wahlgang erhielt Hofer 35,1 Prozent, Van der Bellen 21,3 Prozent; Hofer galt danach als Favorit."
+        },
+        "result": "supported (1.00)",
+        "seconds": 1.21
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-68",
+          "claim": "Österreich wählt einen neuen Bundespräsidenten; in der ersten Runde lagen Norbert Hofer (FPÖ) und Alexander Van der Bellen vorne."
+        },
+        "result": "supported (0.97)",
+        "seconds": 2.01
+      }
+    ],
+    "model_calls": 14,
+    "input_tokens": 94344,
+    "output_tokens": 4515,
+    "cost_usd": 0.011821,
+    "seconds": 25.6,
+    "rounds": 7,
+    "limit_hit": null
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request": "Wie hat ChatGPT die Arbeit in Redaktionen verändert?",
+  "status": "not_covered",
+  "bullets": [],
+  "dropped": [],
+  "missing": "The archive has no article that answers this request.",
+  "trace": {
+    "tool_calls": [
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "ChatGPT Redaktionen"
+        },
+        "result": "6 hits: train-8276, train-2162, train-8522, train-8372, train-8781, train-7478",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "ChatGPT Journalismus"
+        },
+        "result": "6 hits: train-8378, train-812, train-2136, train-1837, train-204, train-2924",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Chat GPT"
+        },
+        "result": "6 hits: train-7420, train-1054, train-1783, train-2445, train-7675, train-1670",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "GPT Künstliche Intelligenz Redaktion"
+        },
+        "result": "6 hits: train-456, train-2077, train-7486, train-2950, train-7771, train-8610",
+        "seconds": 0.0
+      }
+    ],
+    "model_calls": 4,
+    "input_tokens": 14931,
+    "output_tokens": 963,
+    "cost_usd": 0.001975,
+    "seconds": 8.1,
+    "rounds": 4,
+    "limit_hit": null
+  }
+}

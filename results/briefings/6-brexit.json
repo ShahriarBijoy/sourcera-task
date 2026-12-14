@@ -1,0 +1,90 @@
+{
+  "request": "Wie ging das Brexit-Referendum im Juni 2016 aus?",
+  "status": "not_covered",
+  "bullets": [],
+  "dropped": [],
+  "missing": "Das Ergebnis des Brexit-Referendums vom Juni 2016 wird in den Artikeln nicht genannt; sie enthalten nur Umfragen vor der Abstimmung.",
+  "trace": {
+    "tool_calls": [
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Brexit Referendum Ergebnis"
+        },
+        "result": "6 hits: train-8151, test-169, train-2611, test-206, test-428, train-1797",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Brexit Volksabstimmung Juni"
+        },
+        "result": "6 hits: test-428, test-669, train-1250, train-1797, train-3712, test-169",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Brexit Austritt Mehrheit Briten"
+        },
+        "result": "6 hits: train-3712, train-7781, train-1797, test-206, train-8980, train-1250",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-1250"
+        },
+        "result": "528 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-3712"
+        },
+        "result": "261 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Briten stimmen für Austritt"
+        },
+        "result": "6 hits: train-3712, test-206, train-8625, train-1250, train-8980, train-7781",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Cameron Rücktritt Brexit"
+        },
+        "result": "6 hits: train-1797, train-1635, train-3651, test-669, train-1250, train-8151",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Brexit Pfund Börse Schock"
+        },
+        "result": "6 hits: test-669, test-428, test-206, train-8647, train-7781, train-5366",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "EU-Austritt Großbritannien Volksabstimmung Ergebnis Prozent"
+        },
+        "result": "6 hits: train-3017, test-428, train-3712, train-5311, train-1842, train-8647",
+        "seconds": 0.0
+      }
+    ],
+    "model_calls": 6,
+    "input_tokens": 36634,
+    "output_tokens": 1565,
+    "cost_usd": 0.004446,
+    "seconds": 10.5,
+    "rounds": 5,
+    "limit_hit": null
+  }
+}

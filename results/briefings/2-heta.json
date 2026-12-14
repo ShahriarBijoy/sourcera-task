@@ -1,0 +1,214 @@
+{
+  "request": "Hypo Alpe Adria und Heta: Wie ist der Stand der Abwicklung?",
+  "status": "partly_covered",
+  "bullets": [
+    {
+      "text": "Die FMA hat am Sonntag einen Schuldenschnitt verfügt: Die Gläubiger müssen auf 53,98 Prozent ihrer Forderungen verzichten.",
+      "article_ids": [
+        "train-4989"
+      ],
+      "confidence": 1.0,
+      "evidence": [
+        "Die FMA hat am Sonntag einen Schuldenschnitt über 6,4 Milliarden Euro verfügt.",
+        "Um 16 Uhr hat Heta-Abwicklerin FMA ihren Mandatsbescheid erlassen, der die Gläubigerbeteiligung (Bail-in) samt Schuldenschnitt vorsieht.",
+        "Die Eckpunkte der auf Homepage der Finanzmarktaufsicht (FMA) veröffentlichten Entscheidung: Die Gläubiger müssen auf 53,98 Prozent ihrer Forderungen verzichten."
+      ]
+    },
+    {
+      "text": "Alle Zinsen ab März 2015 sind gestrichen, und alle Anleihen werden Ende 2023 fällig.",
+      "article_ids": [
+        "train-4989"
+      ],
+      "confidence": 0.99,
+      "evidence": [
+        "Dritter Punkt im Abwicklungspaket: Gestrichen sind auch alle Zinsen ab März 2015, als die Heta zum Abwicklungsfall gemäß Bankensanierungs- und Abwicklungsgesetzes (BaSAG) wurde.",
+        "Zudem werden die Forderungen vereinheitlicht: Die Fälligkeiten aller Anleihen werden erstreckt; die Forderungen werden Ende 2023 fällig."
+      ]
+    },
+    {
+      "text": "Kärntens Landeshauptmann Kaiser hält nur eine Annäherung für zielführend, die von allen Gläubigern sowie von Land und Bund angenommen wird.",
+      "article_ids": [
+        "train-5098"
+      ],
+      "confidence": 0.99,
+      "evidence": [
+        "Allerdings hält er nur eine völlig klare Annäherung für zielführend.",
+        "Was er damit meint, erklärte er dem STANDARD am Dienstag so: Ein Angebot, bei dem klar ist, dass es von hundert Prozent der Gläubiger sowie von Land und Bund angenommen wird."
+      ]
+    },
+    {
+      "text": "Österreich würde 1,23 Milliarden Euro an Bayern zahlen; der Generalvergleich wird laut Bericht noch geprüft.",
+      "article_ids": [
+        "train-8823"
+      ],
+      "confidence": 0.99,
+      "evidence": [
+        "BayernLB und Heta sowie die Griss-Kommission II und die FMA als Abwicklerin, prüfen immer noch den Generalvergleich, den Freistaat Bayern und Republik schließen wollen.",
+        "Wie berichtet würde Österreich 1,23 Mrd. Euro nach Bayern zahlen, dafür würden alle anhängigen Verfahren beendet."
+      ]
+    }
+  ],
+  "dropped": [
+    {
+      "text": "Die Heta ist die Abwicklungsgesellschaft, und die Finanzmarktaufsicht FMA ist ihre Abwicklungsbehörde.",
+      "article_ids": [
+        "train-4989"
+      ],
+      "reason": "The source identifies Heta Asset Resolution AG as the company being wound down, not as the winding-down company itself."
+    }
+  ],
+  "missing": "",
+  "trace": {
+    "tool_calls": [
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Heta Abwicklung Hypo Alpe Adria"
+        },
+        "result": "6 hits: train-2306, train-6631, train-35, train-1632, test-265, train-708",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Heta Hypo Abwicklung Stand"
+        },
+        "result": "6 hits: train-2306, train-4151, train-6631, train-4989, train-8823, train-5642",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-1632"
+        },
+        "result": "490 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-4989"
+        },
+        "result": "781 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-8823"
+        },
+        "result": "451 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-4151"
+        },
+        "result": "299 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Heta Generalvergleich Bayern Zahlung"
+        },
+        "result": "6 hits: train-4151, train-8823, train-75, train-7871, train-1472, train-4989",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Generalvergleich Bayern Republik unterzeichnet"
+        },
+        "result": "6 hits: train-4151, train-8823, train-78, train-5051, train-7451, train-3017",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Kärnten Haftungen Klage Gläubiger Heta"
+        },
+        "result": "6 hits: train-5098, train-5034, train-6216, train-75, train-7268, train-2731",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-5098"
+        },
+        "result": "464 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-5034"
+        },
+        "result": "190 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-4989",
+          "claim": "Alle Zinsen ab März 2015 sind gestrichen, und alle Anleihen werden Ende 2023 fällig."
+        },
+        "result": "supported (0.99)",
+        "seconds": 0.88
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-8823",
+          "claim": "Österreich würde 1,23 Milliarden Euro an Bayern zahlen; der Generalvergleich wird laut Bericht noch geprüft."
+        },
+        "result": "supported (0.99)",
+        "seconds": 0.94
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-5098",
+          "claim": "Kärntens Landeshauptmann Kaiser hält nur eine Annäherung für zielführend, die von allen Gläubigern sowie von Land und Bund angenommen wird."
+        },
+        "result": "supported (0.99)",
+        "seconds": 1.01
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-4989",
+          "claim": "Die FMA hat am Sonntag einen Schuldenschnitt verfügt: Die Gläubiger müssen auf 53,98 Prozent ihrer Forderungen verzichten."
+        },
+        "result": "supported (1.00)",
+        "seconds": 1.07
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-4989",
+          "claim": "Die Heta ist die Abbaueinheit der Hypo Alpe Adria, und die Finanzmarktaufsicht FMA ist ihre Abwicklungsbehörde."
+        },
+        "result": "unsupported (0.99)",
+        "seconds": 1.1
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-4989",
+          "claim": "Die Heta ist die Abwicklungsgesellschaft, und die Finanzmarktaufsicht FMA ist ihre Abwicklungsbehörde."
+        },
+        "result": "unsupported (0.97)",
+        "seconds": 1.16
+      }
+    ],
+    "model_calls": 16,
+    "input_tokens": 108344,
+    "output_tokens": 7028,
+    "cost_usd": 0.014598,
+    "seconds": 43.6,
+    "rounds": 7,
+    "limit_hit": null
+  }
+}

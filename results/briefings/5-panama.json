@@ -1,0 +1,221 @@
+{
+  "request": "What did the Panama Papers reveal, and what did they mean for Austria?",
+  "status": "partly_covered",
+  "bullets": [
+    {
+      "text": "The Panama Papers are about 11 million leaked internal documents of the Panamanian law firm Mossack Fonseca, which specializes in discreet company formations for foreign clients, mostly shell companies.",
+      "article_ids": [
+        "train-7041"
+      ],
+      "confidence": 0.99,
+      "evidence": [
+        "Rund elf Millionen interne Dokumente der Kanzlei hat eine anonyme Quelle der Süddeutschen Zeitung zugespielt.",
+        "Antwort: Im Zentrum der Affäre steht die panamaische Anwaltskanzlei Mossack Fonseca.",
+        "Die Kanzlei ist spezialisiert darauf, für ausländische Kunden diskrete Unternehmensgründungen durchzuführen.",
+        "In den meisten Fällen handelt es sich dabei um Briefkastenfirmen, die keine wirtschaftliche Tätigkeit ausüben."
+      ]
+    },
+    {
+      "text": "The Austrian Financial Market Authority (FMA) said it is examining Raiffeisen Bank International and Hypo Vorarlberg for compliance with anti-money-laundering rules.",
+      "article_ids": [
+        "train-3339"
+      ],
+      "confidence": 0.99,
+      "evidence": [
+        "Von der heimischen Finanzmarktaufsicht (FMA) hieß es am Montag, sie prüfe die Raiffeisenbank International (RBI), sowie die Hypo Vorarlberg.:  Wir werden bei jeder dieser Banken eine anlassbezogene Vorortprüfung durchführen um zu überprüfen, ob in diesen genannten Fällen die Organisationspflicht zur Prävention von Geldwäsche eingehalten wurde, sagte FMA-Sprecher Klaus Grubelnik."
+      ]
+    },
+    {
+      "text": "Austria's existing CSI Offshore Leaks unit, about ten people, will work through the newly published data, according to the Finance Ministry.",
+      "article_ids": [
+        "train-1243"
+      ],
+      "confidence": 0.99,
+      "evidence": [
+        "Hier wird sich der Arbeitsaufwand für die schon seit 2013 bestehende CSI Offshore Leaks wohl deutlich erhöhen.",
+        "Die aus rund zehn Personen bestehende Einheit werde die nun zur Verfügung gestellten Daten abarbeiten, wie ein Sprecher des Finanzministeriums erklärte."
+      ]
+    }
+  ],
+  "dropped": [
+    {
+      "text": "The leak shows the real owners of shell companies, including politicians and the firm's help in hiding ownership, and names politicians such as Iceland's prime minister and Lionel Messi.",
+      "article_ids": [
+        "train-7041"
+      ],
+      "reason": "The claim presents Lionel Messi as a politician, while the source identifies him as a football star."
+    },
+    {
+      "text": "Raiffeisen and Hypo Vorarlberg say they followed the law, and offshore firms are not illegal in themselves; Hypo says it will withdraw from offshore business.",
+      "article_ids": [
+        "train-3339"
+      ],
+      "reason": "The source attributes the withdrawal plan to Vorarlberg’s governor as the bank’s owner representative, not to Hypo itself."
+    }
+  ],
+  "missing": "",
+  "trace": {
+    "tool_calls": [
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Panama Papers Österreich"
+        },
+        "result": "6 hits: train-4905, train-1332, train-7405, train-8922, train-6486, train-1702",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Panama Papers"
+        },
+        "result": "6 hits: train-4905, train-1332, train-7405, train-1702, train-6486, test-833",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-4905"
+        },
+        "result": "219 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-6486"
+        },
+        "result": "487 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Panama Papers Österreich Briefkastenfirmen",
+          "topic": "Inland"
+        },
+        "result": "6 hits: test-696, train-2612, train-6571, train-3802, train-7660, train-7087",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Mossack Fonseca Österreich"
+        },
+        "result": "6 hits: train-1332, train-7041, train-1243, train-3339, train-4905, train-7405",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Panama-Affäre Finanzministerium Wien"
+        },
+        "result": "6 hits: train-8922, train-7041, train-1243, train-4573, train-3339, test-696",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-3339"
+        },
+        "result": "1583 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-1243"
+        },
+        "result": "442 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-7041"
+        },
+        "result": "700 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-1243",
+          "claim": "Austria's existing CSI Offshore Leaks unit, about ten people, will work through the newly published data, according to the Finance Ministry."
+        },
+        "result": "supported (0.99)",
+        "seconds": 0.98
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-7041",
+          "claim": "The Panama Papers are leaked internal documents of the Panamanian law firm Mossack Fonseca, which set up offshore shell companies for foreign clients."
+        },
+        "result": "unsupported (0.91)",
+        "seconds": 1.12
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-7041",
+          "claim": "The leak reportedly shows the real owners of shell companies, including politicians, sports stars and banks' clients, and the firm helped hide ownership."
+        },
+        "result": "unsupported (0.97)",
+        "seconds": 1.28
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-3339",
+          "claim": "Raiffeisen and Hypo Vorarlberg say they followed the law and that offshore business is not illegal; Hypo says it is withdrawing from offshore business."
+        },
+        "result": "unsupported (0.98)",
+        "seconds": 1.28
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-3339",
+          "claim": "The Austrian Financial Market Authority (FMA) said it is examining Raiffeisen Bank International and Hypo Vorarlberg for compliance with anti-money-laundering rules."
+        },
+        "result": "supported (0.99)",
+        "seconds": 2.78
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-3339",
+          "claim": "Raiffeisen and Hypo Vorarlberg say they followed the law, and offshore firms are not illegal in themselves; Hypo says it will withdraw from offshore business."
+        },
+        "result": "unsupported (0.99)",
+        "seconds": 1.52
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-7041",
+          "claim": "The Panama Papers are about 11 million leaked internal documents of the Panamanian law firm Mossack Fonseca, which specializes in discreet company formations for foreign clients, mostly shell companies."
+        },
+        "result": "supported (0.99)",
+        "seconds": 1.63
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-7041",
+          "claim": "The leak shows the real owners of shell companies, including politicians and the firm's help in hiding ownership, and names politicians such as Iceland's prime minister and Lionel Messi."
+        },
+        "result": "unsupported (0.99)",
+        "seconds": 1.92
+      }
+    ],
+    "model_calls": 17,
+    "input_tokens": 82837,
+    "output_tokens": 3174,
+    "cost_usd": 0.010326,
+    "seconds": 20.0,
+    "rounds": 5,
+    "limit_hit": null
+  }
+}

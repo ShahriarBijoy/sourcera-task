@@ -1,0 +1,193 @@
+{
+  "request": "VW-Abgasskandal: Was ist passiert und was bedeutet es für Österreich?",
+  "status": "covered",
+  "bullets": [
+    {
+      "text": "Im Abgasskandal sind in Österreich vorsichtig geschätzt 363.000 VW-Dieselfahrzeuge mit manipulierten Abgaswerten betroffen.",
+      "article_ids": [
+        "train-2126"
+      ],
+      "confidence": 0.97,
+      "evidence": [
+        "Von der Affäre um manipulierte Abgaswerte bei VW-Dieselautos seien in Österreich vorsichtig geschätzt 363.000 Fahrzeuge betroffen."
+      ]
+    },
+    {
+      "text": "Der VKI sammelt in Österreich Anmeldungen für ein Verfahren in den Niederlanden; mehr als 33.000 VW-Kunden haben sich bereits angemeldet.",
+      "article_ids": [
+        "train-6331"
+      ],
+      "confidence": 0.99,
+      "evidence": [
+        "Wien – Mehr als 33.000 Volkswagen-Kunden haben sich in Österreich bisher für ein Sammelverfahren angemeldet, mit dem der Verein für Konsumenteninformation (VKI) in den Niederlanden vor Gericht ziehen will."
+      ]
+    },
+    {
+      "text": "VW-Chef Matthias Müller hat allen EU-Finanzministern geschrieben und will mögliche Steuernachzahlungen übernehmen.",
+      "article_ids": [
+        "train-6390"
+      ],
+      "confidence": 0.98,
+      "evidence": [
+        "VW-Chef Matthias Müller hat einen Brief an alle 28 EU-Finanzminister geschrieben.",
+        "In dem Schreiben, dass der Deutschen Presseagentur dpa vorliegt, heißt es wortwörtlich: Der Volkswagen Konzern wird dafür einstehen, dass etwaige Mehrsteuern ausgeglichen werden.",
+        "Müller bittet die Finanzminister, mögliche Steuernachzahlungen dem Konzern direkt in Rechnung zu stellen, auch wenn das mit organisatorischem Aufwand verbunden wäre."
+      ]
+    },
+    {
+      "text": "Zwei grüne Abgeordnete haben in Salzburg Anzeige erstattet; der VCÖ nennt die lange Nachrüstungsdauer eine Verhöhnung.",
+      "article_ids": [
+        "train-2126"
+      ],
+      "confidence": 0.99,
+      "evidence": [
+        "Wien – Im Abgasskandal bei Volkswagen haben zwei grüne Abgeordnete aus Österreich Anzeige bei der Staatsanwaltschaft Salzburg eingebracht.",
+        "Dieses Schneckentempo ist eine Verhöhnung aller Betroffenen und geht auf Kosten der Gesundheit der Bevölkerung, kritisierte der VCÖ am Freitag."
+      ]
+    },
+    {
+      "text": "In Österreich wird CO2 über die Normverbrauchsabgabe besteuert, die vom Händler eingehoben wird; rund 60 Prozent der VW-Händler gehören dem Konzern.",
+      "article_ids": [
+        "train-6390"
+      ],
+      "confidence": 1.0,
+      "evidence": [
+        "In Österreich erfolgt die Besteuerung des CO2-Ausstoßes über die Normverbrauchsabgabe (NoVA).",
+        "Diese wird vom Autohändler eingehoben, der daher auch abgabenpflichtig ist – im Falle einer Steuernachzahlung ist daher der Händler der Ansprechpartner für die Finanzbehörden.",
+        "Rund 60 Prozent der VW-Händler in Österreich stehen aber ohnehin im Besitz des deutschen Autokonzerns."
+      ]
+    }
+  ],
+  "dropped": [],
+  "missing": "",
+  "trace": {
+    "tool_calls": [
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "VW Abgasskandal"
+        },
+        "result": "6 hits: train-3590, train-5858, train-6331, train-5610, train-9163, train-2126",
+        "seconds": 0.0
+      },
+      {
+        "tool": "search_archive",
+        "arguments": {
+          "query": "Volkswagen Abgas Österreich"
+        },
+        "result": "6 hits: train-3834, train-6390, train-5530, train-6331, train-5351, train-6475",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-3834"
+        },
+        "result": "813 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-6475"
+        },
+        "result": "371 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-6390"
+        },
+        "result": "210 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-6331"
+        },
+        "result": "423 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "get_article",
+        "arguments": {
+          "article_id": "train-2126"
+        },
+        "result": "653 words",
+        "seconds": 0.0
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-2126",
+          "claim": "Zwei grüne Abgeordnete haben in Salzburg Anzeige erstattet; der VCÖ nennt die lange Nachrüstungsdauer eine Verhöhnung."
+        },
+        "result": "supported (0.99)",
+        "seconds": 1.29
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-6331",
+          "claim": "Der VKI sammelt in Österreich Anmeldungen für ein Verfahren in den Niederlanden; mehr als 33.000 VW-Kunden haben sich bereits angemeldet."
+        },
+        "result": "supported (0.99)",
+        "seconds": 1.3
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-6390",
+          "claim": "In Österreich wird CO2 über die Normverbrauchsabgabe besteuert, die vom Händler eingehoben wird, der meist im VW-Besitz ist."
+        },
+        "result": "unsupported (0.98)",
+        "seconds": 1.91
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-2126",
+          "claim": "Volkswagen hat Dieselfahrzeuge mit manipulierter Abgassoftware ausgestattet; in Österreich sind laut VCÖ rund 363.000 Fahrzeuge betroffen."
+        },
+        "result": "unsupported (0.98)",
+        "seconds": 2.33
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-6390",
+          "claim": "VW-Chef Matthias Müller hat allen EU-Finanzministern geschrieben und will mögliche Steuernachzahlungen übernehmen."
+        },
+        "result": "supported (0.98)",
+        "seconds": 2.86
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-2126",
+          "claim": "Im Abgasskandal sind in Österreich vorsichtig geschätzt 363.000 VW-Dieselfahrzeuge mit manipulierten Abgaswerten betroffen."
+        },
+        "result": "supported (0.97)",
+        "seconds": 0.87
+      },
+      {
+        "tool": "check_claim",
+        "arguments": {
+          "article_id": "train-6390",
+          "claim": "In Österreich wird CO2 über die Normverbrauchsabgabe besteuert, die vom Händler eingehoben wird; rund 60 Prozent der VW-Händler gehören dem Konzern."
+        },
+        "result": "supported (1.00)",
+        "seconds": 1.4
+      }
+    ],
+    "model_calls": 13,
+    "input_tokens": 39620,
+    "output_tokens": 2887,
+    "cost_usd": 0.005555,
+    "seconds": 18.9,
+    "rounds": 3,
+    "limit_hit": null
+  }
+}
