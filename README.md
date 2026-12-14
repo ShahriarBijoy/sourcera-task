@@ -42,8 +42,8 @@ uv run pytest
 
 | Command | What it does | Takes | Costs |
 |---|---|---|---|
-| `uv run part1_topics.py` | trains and tests the classifier, saves it to `models/` | about 10 minutes | nothing |
-| `uv run part2_briefings.py "Your question"` | one briefing, printed as JSON | under a minute | about 1 cent |
+| `uv run part1_topics.py` | trains and tests the classifier, saves it to `models/` | 10 to 15 minutes | nothing |
+| `uv run part2_briefings.py "Your question"` | one briefing, printed as JSON | half a minute, the first time a little over one | about 1 cent |
 | `uv run part2_briefings.py` | the six requests below, saved to `results/briefings/` | 2 to 3 minutes | about 5 cents |
 | `uv run part2_checker.py` | the checker on LLM-AggreFact | 1 to 2 minutes | about 4 cents |
 | `uv run part2_handcheck.py score` | counts the answers of the hand check | a second | nothing |
@@ -71,7 +71,7 @@ START -> research <-> tools        the model picks search words and articles
 - **Limits:** 8 research rounds, 20 research tool calls, 9 articles, 0.05 USD for research. After that the agent writes from what it has opened. The rest has a fixed size: at most 2 drafts, 5 checks, 5 rewrites, 5 second checks. All model calls share 8 parallel slots, retry with backoff on rate limits, and stop at a project cap of 1 USD.
 - **Search:** BM25 with German word stems. It also returns how many articles contain each query word. BM25 always finds something, so `chatgpt: 0` is how the agent learns that the archive has nothing.
 - **Classifier as a tool:** `search_archive` takes an optional topic and hides articles that the Part 1 model puts in another topic with at least 70% confidence. The agent used it in 1 of 28 searches, so it hardly matters for these six requests.
-- **Models:** Claude Haiku 5.5 writes, GPT-6 Luna checks. Two vendors, so no model marks its own work.
+- **Models:** Claude Haiku 5.5 writes, GPT-6 Luna checks, both through OpenRouter. Two vendors, so no model marks its own work. Both follow a strict JSON schema and are the small, cheap models of their families, which fits an agent that makes 4 to 17 calls per briefing. I did not compare many models before choosing. A later test with a bigger checker is under Results. Part 1 uses no language model.
 
 ## Results
 
@@ -111,6 +111,17 @@ The order is the order that matters to an editor. A false claim that gets throug
 
 **One run is not exact.** Afterwards I ran sample A three more times with nothing changed. The checker blocked 17, 14 and 12 of the 92 true claims and caught 5, 5 and 6 of the 8 false ones, so the 16 in the table is at the high end. With the model's default thinking instead of `low` it blocked 10, 12 and 11. That looks better, but I did not switch: choosing a setting on these claims would be tuning on the test. The runs are in `results/checker_repeats.json`.
 
+**Would a bigger model check better?** I ran sample B again with GPT-6.2 Sol as the checker and changed nothing else. One check costs 17 times as much.
+
+| Sample B | GPT-6 Luna (ours) | GPT-6.2 Sol |
+|---|---|---|
+| False claims caught | 37 of 57 | 40 of 57 |
+| True claims blocked | 7 of 57 | 8 of 57 |
+| Accuracy | .76 | .78 |
+| Cost per 1,000 checks | 0.20 USD | 3.39 USD |
+
+The difference in accuracy is +.018 [-.035, .070], so it is not a clear gain, and 17 false claims got past both. I stayed with the small one. I did not test the largest models or a bigger writer. The run is in `results/checker_bigger_model.json`.
+
 ### Hand check of 10 bullets
 
 | | First pass, blind | After a second look |
@@ -132,7 +143,7 @@ The sample has 7 of the 14 released and 3 of the 4 rejected wordings from the fo
 | Own: Panama Papers and Austria (in English) | partly covered | 3 | 2 | 1.03 cents | 20 s |
 | Own: result of the Brexit vote (a trap) | not covered | 0 | 0 | 0.44 cents | 11 s |
 
-The trap: every model knows the result, but the archive ends before the vote. The whole project, with all development and repeat runs, cost 0.60 USD.
+The trap: every model knows the result, but the archive ends before the vote. The whole project, with all development, repeat and comparison runs, cost about 1 USD.
 
 ## Where it fails
 
