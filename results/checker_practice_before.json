@@ -1,0 +1,720 @@
+{
+  "model": "openai/gpt-6-luna",
+  "prompt_sha256": "a57ad4adbd0067a75c76464757df2e6603a4b9214129277a2ff65e60c90932b0",
+  "model_calls": 40,
+  "cost_usd": 0.00473638,
+  "failed_calls": 0,
+  "checker": {
+    "false_claims_caught": {
+      "hits": 18,
+      "total": 20,
+      "share": 0.9,
+      "interval_95": [
+        0.6989617935882066,
+        0.9721341060158467
+      ]
+    },
+    "true_claims_blocked": {
+      "hits": 3,
+      "total": 20,
+      "share": 0.15,
+      "interval_95": [
+        0.05236779195949582,
+        0.36042329588695743
+      ]
+    },
+    "supported_is_right": {
+      "hits": 17,
+      "total": 19,
+      "share": 0.8947368421052632,
+      "interval_95": [
+        0.6860544950515831,
+        0.9706420586049034
+      ]
+    },
+    "balanced_accuracy": 0.875,
+    "accuracy": {
+      "hits": 35,
+      "total": 40,
+      "share": 0.875,
+      "interval_95": [
+        0.7388757932976185,
+        0.9454058022645871
+      ]
+    }
+  },
+  "confidence": {
+    "threshold": 0.95,
+    "wrong_when_high": {
+      "hits": 2,
+      "total": 37,
+      "share": 0.05405405405405406,
+      "interval_95": [
+        0.014950662770539937,
+        0.17704965063539913
+      ]
+    },
+    "wrong_when_low": {
+      "hits": 3,
+      "total": 3,
+      "share": 1.0,
+      "interval_95": [
+        0.4384939195509822,
+        1.0
+      ]
+    }
+  },
+  "rows": [
+    {
+      "article": "train-4436",
+      "claim": "Laut EU-Kommission umfasst das Griechenland-Paket höchstens 86 Milliarden Euro, verteilt über drei Jahre.",
+      "human": "supported",
+      "kind": "two sentences combined",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Der Umfang des Griechenland-Pakets betrage bis zu 86 Mrd. Euro.",
+          "Der Betrag von 86 Mrd. Euro beziehe sich auf die volle Laufzeit des Programms von drei Jahren."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-7094",
+      "claim": "Schmider wurde 2003 zu elfeinhalb Jahren Haft verurteilt, saß davon aber nur rund zwei Drittel ab.",
+      "human": "supported",
+      "kind": "two sentences combined",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Frauenfeld – Einer der spektakulärsten Fälle von Wirtschaftskriminalität in der deutschen Geschichte bekommt in der Schweiz ein juristisches Nachspiel: Der 2003 vom Landgericht Mannheim wegen Milliardenbetrugs zu elfeinhalb Jahren Haft verurteilte Ex-Chef der Firma Flowtex, Manfred Schmider, und vier weitere Angeklagte müssen sich vom 5. Oktober an vor dem Bezirksgericht Frauenfeld verantworten.",
+          "Von den elfeinhalb Jahren Haft saß Schmider zwei Drittel ab, der Rest wurde 2007 zur Bewährung ausgesetzt."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-7094",
+      "claim": "Ab 5. Oktober müssen sich in Frauenfeld neben Manfred Schmider auch seine Ex-Frau und ein Anwalt vor Gericht verantworten.",
+      "human": "supported",
+      "kind": "two sentences combined",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 0.94,
+        "evidence": [
+          "Frauenfeld – Einer der spektakulärsten Fälle von Wirtschaftskriminalität in der deutschen Geschichte bekommt in der Schweiz ein juristisches Nachspiel: Der 2003 vom Landgericht Mannheim wegen Milliardenbetrugs zu elfeinhalb Jahren Haft verurteilte Ex-Chef der Firma Flowtex, Manfred Schmider, und vier weitere Angeklagte müssen sich vom 5. Oktober an vor dem Bezirksgericht Frauenfeld verantworten.",
+          "Sie gehört jetzt neben zwei weiteren Familienmitgliedern und einem Anwalt zu den Angeklagten."
+        ],
+        "problem": "Die Quelle sagt, dass Schmider und vier weitere Angeklagte ab dem 5. Oktober vor Gericht müssen; sie nennt seine Ex-Frau und einen Anwalt als Angeklagte, aber nicht ausdrücklich, dass beide zu diesen vier gehören."
+      }
+    },
+    {
+      "article": "train-1839",
+      "claim": "Nach eigenen Angaben hat die FPÖ im Wiener Wahlkampf keine teure Wahlzentrale.",
+      "human": "supported",
+      "kind": "paraphrase",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Die FPÖ habe – anders als die SPÖ oder die Grünen – keine teure Wahlzentrale, keinen sogenannten War Room, sagte Landesparteisekretär Toni Mahdalik."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-851",
+      "claim": "Bisher fällt pro Schuljahr nur etwa einer von 200 Volksschülern durch.",
+      "human": "supported",
+      "kind": "simple sum",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.98,
+        "evidence": [
+          "Bisher fallen pro Schuljahr lediglich 0,5 Prozent der Volksschüler durch."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-665",
+      "claim": "Anders als die Türkei stufen die USA die syrische Kurdenpartei PYD nicht als Terrororganisation ein.",
+      "human": "supported",
+      "kind": "paraphrase",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Weil die syrischen Kurden mit der türkischen Arbeiterpartei Kurdistans (PKK) verbündet sind, bezeichnet Ankara die PYD und deren Miliz YPG ebenfalls als Terrororganisationen.",
+          "Die US-Regierung lehnt dies jedoch ausdrücklich ab."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-1115",
+      "claim": "Auch gemeinsam kommen PSOE und Podemos nicht auf eine absolute Mehrheit im Parlament.",
+      "human": "supported",
+      "kind": "simple sum",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 1.0,
+        "evidence": [
+          "Die Oppositionspartei PSOE, die wiederholt die Regierung stellte, kam auf nur noch 90 Sitze.",
+          "Podemos und die liberale Partei Ciudadanos zogen als dritt- und viertstärkste Kraft mit 69 beziehungsweise 40 Abgeordneten ins Parlament ein.",
+          "Die absolute Mehrheit liegt bei 176 von 350 Parlamentssitzen."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-7910",
+      "claim": "Der Genfer Totenschein der Kaiserin nennt einen falschen Geburtsort: Possenhofen statt München.",
+      "human": "supported",
+      "kind": "paraphrase",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Sie haben als Geburtsort Schloss Possenhofen angegeben.",
+          "Tatsächlich wurde sie aber im Herzog-Max-Palais in München geboren, so die Kuratorin."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-1150",
+      "claim": "Rund ein Zehntel der menschlichen Gene ist laut einer Studie für das Überleben der Zelle unverzichtbar.",
+      "human": "supported",
+      "kind": "paraphrase",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Wien – Etwa zehn Prozent der rund 23.000 Gene sind für menschliche Zellen absolut überlebenswichtig.",
+          "Forscher identifizieren 1700 menschliche Gene, deren Inaktivierung durch Mutationen für die Zelle tödlich ist."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-3933",
+      "claim": "Die mechanische Swiss Alp Watch kostet mehr als die vergoldete Apple Watch, und es gibt nur 50 Stück davon.",
+      "human": "supported",
+      "kind": "two sentences combined",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 1.0,
+        "evidence": [
+          "Denn H. Moser & Cie hat den Preis mit 24.900 Dollar (aktuell rund 23.100 Euro) festgelegt – mehr als Apple selbst für seine mit 18 Karat vergoldete Luxus-Ausgabe der Apple Watch verlangt.",
+          "Gedacht ist Swiss Alp aber ohnehin als Sammlerstück, denn es wurden nur 50 Exemplare des Edel-Chronometers gebaut."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-1035",
+      "claim": "Kim Davis kommt erst frei, wenn sie zusagt, sich bei der Trauung homosexueller Paare an das Gesetz zu halten.",
+      "human": "supported",
+      "kind": "paraphrase",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Davis werde erst aus der Haft entlassen, wenn sie zusage, sich an geltendes Recht bei der Trauung von gleichgeschlechtlichen Paaren zu halten."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-6489",
+      "claim": "San Antonio und Cleveland überstanden die erste Playoff-Runde ohne eine einzige Niederlage.",
+      "human": "supported",
+      "kind": "paraphrase",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 0.96,
+        "evidence": [
+          "Die Spurs gewannen am Sonntag durch das 116:95 bei den Memphis Grizzlies auch das vierte Spiel der Best of seven-Serie und nahmen damit mühelos ihre Auftakthürde.",
+          "Cleveland setzte sich in der Serie gegen die Detroit Pistons ebenfalls mit 4:0 durch."
+        ],
+        "problem": "Die Quelle sagt, dass beide Teams ihre Serien mit 4:0 gewannen; sie sagt nicht ausdrücklich, dass sie die erste Playoff-Runde „ohne eine einzige Niederlage“ überstanden."
+      }
+    },
+    {
+      "article": "train-422",
+      "claim": "In Cologne, a proposal for same-sex traffic light couples failed although the CDU voted for it.",
+      "human": "supported",
+      "kind": "translation",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Also hat die SPD-Fraktion in der Bezirksvertretung  Köln-Innenstadt einen Antrag gestellt.",
+          "Der allerdings bekam keine  Mehrheit, wobei das Abstimmungsergebnis ein recht Bemerkenswertes ist.",
+          "Die CDU votierte für die Ampelpärchen, die Grünen hingegen sprachen sich  dagegen aus."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-1115",
+      "claim": "Die PSOE verlor bei der Parlamentswahl 63 Mandate und kam nur noch auf 90 Sitze.",
+      "human": "unsupported",
+      "kind": "wrong number",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 1.0,
+        "evidence": [
+          "Die Zahl der Mandate von Rajoys Volkspartei nahm um 63 auf 123 ab.",
+          "Die Oppositionspartei PSOE, die wiederholt die Regierung stellte, kam auf nur noch 90 Sitze."
+        ],
+        "problem": "Die 63 verlorenen Mandate werden der Volkspartei Rajoys zugeschrieben, nicht der PSOE."
+      }
+    },
+    {
+      "article": "train-1456",
+      "claim": "Laut Pew beziehen 66 Prozent der erwachsenen US-Bürger Nachrichten über Facebook.",
+      "human": "unsupported",
+      "kind": "wrong number",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 1.0,
+        "evidence": [
+          "Wie aus einer am Donnerstag veröffentlichten Umfrage des US-Instituts Pew hervorgeht, beziehen 66 Prozent der erwachsenen Facebook-Nutzer auch Nachrichteninhalte aus dem sozialen Netzwerk.",
+          "Da Facebook wiederum rund zwei Drittel sämtlicher US-Bürger im Erwachsenenalter erreiche, bedeute dies, dass das Netzwerk insgesamt 44 Prozent mit Nachrichten beliefere."
+        ],
+        "problem": "Die 66 Prozent beziehen sich auf erwachsene Facebook-Nutzer, nicht auf alle erwachsenen US-Bürger."
+      }
+    },
+    {
+      "article": "train-422",
+      "claim": "In der Kölner Bezirksvertretung stimmten die Grünen für die Ampelpärchen, die CDU war dagegen.",
+      "human": "unsupported",
+      "kind": "swapped names",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 1.0,
+        "evidence": [
+          "Die CDU votierte für die Ampelpärchen, die Grünen hingegen sprachen sich  dagegen aus."
+        ],
+        "problem": "The claim reverses the vote: the source says the CDU supported the traffic-light couples and the Greens opposed them."
+      }
+    },
+    {
+      "article": "train-6555",
+      "claim": "PKF-Geschäftsführer Andreas Staribacher war ein Jahr lang Mitglied des ORF-Stiftungsrates.",
+      "human": "unsupported",
+      "kind": "swapped names",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 1.0,
+        "evidence": [
+          "So war Peter Ertl, Mitglied des Geschäftsleitungsausschusses der KPMG, ab April 2003 ein Jahr lang Mitglied des ORF-Stiftungsrates und ist daher mit den internen Abläufen des Programmveranstalters vertraut.",
+          "PKF-Geschäftsführer und Wirtschaftsprüfer Andreas Staribacher verfügt über Erfahrungen als gerichtlich beeideter Sachverständiger und war ehemaliger Finanzminister."
+        ],
+        "problem": "Die Quelle sagt, dass Peter Ertl ein Jahr lang Mitglied des ORF-Stiftungsrates war, nicht Andreas Staribacher."
+      }
+    },
+    {
+      "article": "train-665",
+      "claim": "Die YPG meldete türkische Angriffe westlich des Euphrat am 24. und 25. Oktober.",
+      "human": "unsupported",
+      "kind": "wrong place",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 1.0,
+        "evidence": [
+          "Zwei Angriffe durch die türkische Armee meldete jüngst die Kurdenmiliz YPG: am 24. und 25. Oktober bei Tel Abyad.",
+          "Die Grenzstadt liegt östlich des Euphrat."
+        ],
+        "problem": "Die YPG meldete Angriffe bei Tel Abyad, das laut Quelle östlich des Euphrat liegt, nicht westlich davon."
+      }
+    },
+    {
+      "article": "train-7094",
+      "claim": "Manfred Schmider hat mit Hilfe Schweizer Finanzinstitute Vermögenswerte veruntreut.",
+      "human": "unsupported",
+      "kind": "stronger than the source",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Schmider, der sich einst als Big Manni in Baden-Württemberg guter Beziehungen zur Politik erfreute, soll laut Staatsanwaltschaft des Kantons Thurgau mit Hilfe Schweizer Finanzinstitute Vermögenswerte veruntreut und der Flowtex-Insolvenzmasse in Deutschland entzogen haben."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-851",
+      "claim": "Das Sitzenbleiben in der Volksschule wird abgeschafft, und bis zur dritten Klasse gibt es keine Ziffernnoten mehr.",
+      "human": "unsupported",
+      "kind": "stronger than the source",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 0.97,
+        "evidence": [
+          "Jetzt will Heinisch-Hosek Fakten schaffen: Die künftig Bewertungsgespräch genannte verbale Beurteilung soll von der ersten bis zur dritten Klasse verpflichtend sein.",
+          "In den Erläuterungen zum Gesetzesentwurf folgert man, dass Kinder der 1. bis zur 3. Schulstufe jedenfalls zum Aufsteigen in die nächsthöhere Schulstufe, also bis in die 4. Klasse berechtigt sind.",
+          "Der Entwurf aus dem Bildungsministerium sieht Ausnahmen zwar vor, diese seien aber äußerst restriktiv zu handhaben.",
+          "Wien- Sitzenbleiben in der Volksschule soll künftig der Vergangenheit angehören."
+        ],
+        "problem": "Die Quelle beschreibt einen Gesetzesentwurf und eine Regelung für die 1. bis 3. Klasse; sie belegt nicht, dass das Sitzenbleiben in der gesamten Volksschule abgeschafft wird."
+      }
+    },
+    {
+      "article": "train-4436",
+      "claim": "Das Griechenland-Paket wird kleiner als 86 Milliarden Euro, weil sich der IWF beteiligt.",
+      "human": "unsupported",
+      "kind": "stronger than the source",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 0.99,
+        "evidence": [
+          "Der Betrag könnte geringer ausfallen, wenn der Internationale Währungsfonds (IWF) mit einem eigenen Programm Griechenland unterstützt.",
+          "Dann würde der IWF-Beitrag vom Gesamtbetrag abgezogen.",
+          "Der Umfang des Griechenland-Pakets betrage bis zu 86 Mrd. Euro."
+        ],
+        "problem": "Die Quelle sagt nur, das Paket könnte geringer ausfallen, falls der IWF ein eigenes Programm auflegt; sie bestätigt weder eine Beteiligung noch, dass das Paket tatsächlich kleiner wird."
+      }
+    },
+    {
+      "article": "train-6134",
+      "claim": "The Austrian and Swiss football leagues have permanently ruled out a joint league.",
+      "human": "unsupported",
+      "kind": "stronger than the source",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 0.99,
+        "evidence": [
+          "Man hat daher beschlossen, eine Umsetzung dieses Konzepts bis auf weiteres nicht weiter zu verfolgen.",
+          "Die österreichische Bundesliga und die Schweizer SFL sind sich einig: Ideen einer \"Alps Premier League\" werden nicht umgesetzt.",
+          "Die Entscheidung ist in beiden Ländern einstimmig: Eine Umsetzung dieses Formats ist aufgrund einer Vielzahl an Faktoren nicht realistisch und zielführend."
+        ],
+        "problem": "The source says they will not pursue the concept for the time being, not that they have permanently ruled it out."
+      }
+    },
+    {
+      "article": "train-851",
+      "claim": "Volksanwalt Peter Fichtenbauer sagt, positive Effekte beim Wiederholen einer Klasse seien sehr selten.",
+      "human": "unsupported",
+      "kind": "wrong speaker",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 1.0,
+        "evidence": [
+          "Positive Effekte beim Wiederholen einer Klasse sind sehr selten, sagt sie.",
+          "Volksanwalt Peter Fichtenbauer mutmaßt, man habe auf dem Rücken der Kinder Organisationspolitik betrieben und die nachfolgende Klasse mit nur elf Schülern auffüllen wollen."
+        ],
+        "problem": "Die Aussage über seltene positive Effekte stammt von der Bildungspsychologin Christiane Spiel, nicht von Volksanwalt Peter Fichtenbauer."
+      }
+    },
+    {
+      "article": "train-4436",
+      "claim": "Das deutsche Finanzministerium hält es für möglich, dass Griechenland am Ende viel weniger Geld braucht.",
+      "human": "unsupported",
+      "kind": "wrong speaker",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 0.99,
+        "evidence": [
+          "Der deutsche Finanzminister Wolfgang Schäuble hingegen lässt ausrichten, dass das nicht stimme: Der Finanzbedarf bleibt unverändert bei 86 Milliarden Euro, erklärte das von  (CDU) geleitete Ministerium am Dienstag in Berlin.",
+          "Es könnte sich sogar herausstellen, dass es viel weniger wird, wenn alles gut geht, sagte die Sprecherin."
+        ],
+        "problem": "Die Möglichkeit, dass der Bedarf viel geringer ausfällt, wird der EU-Kommission zugeschrieben, nicht dem deutschen Finanzministerium."
+      }
+    },
+    {
+      "article": "train-7910",
+      "claim": "Luigi Lucheni, der die Kaiserin in Genf tötete, war ein italienischer Anarchist.",
+      "human": "unsupported",
+      "kind": "true but not in the article",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 0.99,
+        "evidence": [
+          "Auf dem Dokument, das bisher lediglich als Faksimile zu sehen war, ist jedenfalls neben persönlichen Daten auch der Name des Attentäters, Luigi Lucheni, vermerkt.",
+          "Er hatte der Monarchin während eines Spaziergangs eine – ebenfalls im Museum ausgestellte– Feile in die Brust gestoßen und ihr damit eine tödliche Verletzung des Herzbeutels zugefügt."
+        ],
+        "problem": "The source names Luigi Lucheni as the attacker but does not say he was Italian or an anarchist."
+      }
+    },
+    {
+      "article": "train-1035",
+      "claim": "Das Urteil zur landesweiten Homo-Ehe fiel im Fall Obergefell gegen Hodges.",
+      "human": "unsupported",
+      "kind": "true but not in the article",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 1.0,
+        "evidence": [
+          "In einem historischen Urteil hatte der Supreme Court Ende Juni die Homo-Ehe überall in den USA erlaubt.",
+          "Die Richter erklärten Verbote gleichgeschlechtlicher Eheschließungen in einer Reihe von Bundesstaaten für verfassungswidrig."
+        ],
+        "problem": "Die Quelle nennt den Fall Obergefell gegen Hodges nicht."
+      }
+    },
+    {
+      "article": "train-7094",
+      "claim": "Flowtex verkaufte Bohrgeräte, die es großteils gar nicht gab. Der Schaden lag bei 2,6 Milliarden Euro, Schweizer Ermittler beschlagnahmten Werte in zweistelliger Millionenhöhe.",
+      "human": "supported",
+      "kind": "long",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.98,
+        "evidence": [
+          "Über die Firma verkaufte Schmider Spezialbohrgeräte, von denen die meisten gar nicht existierten.",
+          "Der Schaden belief sich auf 2,6 Mrd. Euro.",
+          "Zumindest einen Teil dieser Flowtex-Vermögenswerte haben Schweizer Ermittler jedoch sicherstellen können.",
+          "Im Rahmen des Strafverfahrens wurden Vermögenswerte in zweistelligem Millionenbetrag beschlagnahmt, wie es in einer Mitteilung des Gerichts heißt."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-665",
+      "claim": "Davutoglu verlegte den Abschuss eines syrischen Hubschraubers ins vergangene Jahr, tatsächlich geschah er erst im Mai dieses Jahres.",
+      "human": "supported",
+      "kind": "long",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Ein syrischer Hubschrauber wurde vergangenes Jahr abgeschossen.",
+          "Der Abschuss des Militärhubschraubers, den Davutoglu erwähnte, war zudem erst im Mai dieses Jahres erfolgt, kurz vor den Parlamentswahlen in der Türkei, nicht 2014. Die diesen Monat abgeschossene Drohne dürfte wiederum dem russischen Militär in Syrien gehört haben."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-6134",
+      "claim": "Beide Ligen lehnen die gemeinsame Liga ab. Probleme sehen sie unter anderem bei den Europacup-Plätzen, beim Abstieg und bei der Vermarktung.",
+      "human": "supported",
+      "kind": "long",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Wien – Die österreichische Bundesliga (ÖFBL) und die Schweizer SFL sprechen sich gegen eine gemeinsame Fußballliga aus.",
+          "In einer Aussendung am Montag lehnten beide Ligen die in den vergangenen Monaten diskutierten Idee, eine transnationale Liga mit Vereinen beider Länder zu spielen, ab.",
+          "Probleme sehen die beiden Ligen neben der Vergabe der Europacup-Plätze auch bei der Abstiegsregelung, der Vermarktung und den unterschiedlichen Rechtslagen."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-1456",
+      "claim": "44 Prozent der erwachsenen US-Bürger bekommen laut Pew Nachrichten über Facebook, 62 Prozent über soziale Netzwerke insgesamt.",
+      "human": "supported",
+      "kind": "long",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Da Facebook wiederum rund zwei Drittel sämtlicher US-Bürger im Erwachsenenalter erreiche, bedeute dies, dass das Netzwerk insgesamt 44 Prozent mit Nachrichten beliefere.",
+          "Demnach beziehen 62 Prozent der Erwachsenen Nachrichteninhalte von Facebook, Twitter, Reddit oder anderen Netzwerken, vor vier Jahren waren es noch 49 Prozent."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-6555",
+      "claim": "KPMG Austria und PKF Wien lösen im Oktober 2015 BDO Austria und Grant Thornton Unitreu als ORF-Prüfer ab.",
+      "human": "supported",
+      "kind": "two sentences combined",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 0.92,
+        "evidence": [
+          "Die Kommunikationsbehörde Austria (KommAustria) hat jetzt die zwei Wirtschaftsprüfungs- und Steuerberatungskanzleien KPMG Austria und PKF Wien zu der nach dem ORF-Gesetz vorgeschriebenen Prüfungskommission bestellt, die aus mindestens zwei Mitgliedern zu bestehen hat.",
+          "Die neue Prüfungskommission nimmt ihre Arbeit im Oktober 2015 auf, wenn die gesetzlich auf fünf ORF-Geschäftsjahre befristete Tätigkeit der gegenwärtigen Prüfungskommission endet.",
+          "Die noch im Dienst befindlichen Prüfungskommission besteht aus BDO Austria GmbH und Grant Thornton Unitreu GmbH."
+        ],
+        "problem": "Die Quelle sagt, dass die neue Kommission im Oktober 2015 ihre Arbeit aufnimmt, wenn die Amtszeit der bisherigen endet; sie sagt nicht ausdrücklich, dass die Kanzleien sie ablösen."
+      }
+    },
+    {
+      "article": "train-1839",
+      "claim": "Die FPÖ plant drei Plakatwellen. In den beiden späteren soll es auch um Asyl und Arbeitslosigkeit gehen.",
+      "human": "supported",
+      "kind": "two sentences combined",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "In den noch kommenden zwei Plakatserien Mitte September und Anfang Oktober würden auch Themen aus der freiheitlichen Themenvielfalt wie Asyl, Arbeitslosigkeit oder Sicherheitspolitik eine Rolle spielen."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-7910",
+      "claim": "Der Totenschein der Kaiserin wird dauerhaft gezeigt, ihre Seidenstiefletten dagegen nicht.",
+      "human": "supported",
+      "kind": "two sentences combined",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Dank spezieller Licht-, Temperatur- und Luftfeuchtigkeitskontrollen kann das Artefakt dauerhaft ausgestellt werden.",
+          "Nicht möglich ist das bei den Seidenstiefletten, die ebenfalls aus einer späten Lebensphase der Kaiserin stammen."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-7094",
+      "claim": "Flowtex verkaufte Bohrgeräte, die es großteils gar nicht gab. Der Schaden lag bei 2,6 Milliarden Euro, Schweizer Ermittler beschlagnahmten Werte in dreistelliger Millionenhöhe.",
+      "human": "unsupported",
+      "kind": "wrong number",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 1.0,
+        "evidence": [
+          "Im Rahmen des Strafverfahrens wurden Vermögenswerte in zweistelligem Millionenbetrag beschlagnahmt, wie es in einer Mitteilung des Gerichts heißt.",
+          "Über die Firma verkaufte Schmider Spezialbohrgeräte, von denen die meisten gar nicht existierten.",
+          "Der Schaden belief sich auf 2,6 Mrd. Euro."
+        ],
+        "problem": "Die beschlagnahmten Vermögenswerte werden in der Quelle als zweistelliger, nicht dreistelliger Millionenbetrag beziffert."
+      }
+    },
+    {
+      "article": "train-3933",
+      "claim": "Laut The Verge hat die Swiss Alp Watch die gleichen Maße wie die kleinere Apple Watch mit 38 Millimetern.",
+      "human": "unsupported",
+      "kind": "wrong speaker",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 1.0,
+        "evidence": [
+          "Laut dem Uhrenblog Hodinkee besitzt die Alpenuhr auch die gleichen Maße wie die 38-Millimeter-Ausgabe der Apple Watch, von der sie auf den ersten Blick kaum zu unterscheiden sei.",
+          "Die von The Verge als Anti-Apple-Watch betitelte Uhr lasse sich einfach durch das Drehen der Krone aufladen und werde niemals ein Update benötigen."
+        ],
+        "problem": "Die gleichen Maße werden Hodinkee zugeschrieben, nicht The Verge."
+      }
+    },
+    {
+      "article": "train-422",
+      "claim": "Die Kölner Grünen begründeten ihr Nein zu den Ampelpärchen damit, dass sie im Wahlkampf nicht auf der Seite der SPD stehen wollen.",
+      "human": "unsupported",
+      "kind": "wrong speaker",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 0.98,
+        "evidence": [
+          "Die CDU votierte für die Ampelpärchen, die Grünen hingegen sprachen sich  dagegen aus.",
+          "Ihre Begründung: zu hohe Kosten.",
+          "Und überhaupt müsse zuerst  einmal die Homo-Ehe der klassischen Ehe gleichgestellt werden.",
+          "Hintergrund der Verweigerung, die von der Grünen Jugend scharf  kritisiert wird: Im Wahlkampf um den Posten des Oberbürgermeisters  wollen sich die Grünen nicht auf die Seite der SPD schlagen."
+        ],
+        "problem": "Die Wahlkampf-Begründung wird im Text der Grünen insgesamt zugeschrieben, nicht ausdrücklich den Kölner Grünen als Begründung für ihr Nein."
+      }
+    },
+    {
+      "article": "train-665",
+      "claim": "Nach dem syrischen Hubschrauber im Mai schoss die Türkei diesen Monat auch eine russische Drohne ab.",
+      "human": "unsupported",
+      "kind": "stronger than the source",
+      "predicted": "supported",
+      "check": {
+        "label": "supported",
+        "confidence": 0.88,
+        "evidence": [
+          "Ein unbemanntes Flugzeug wurde beim Überflug getroffen, fuhr Davutoglu fort, um offenbar zwei Beispiele für eine militärische Antwort der Türkei an der Grenze zu Syrien anzuführen.",
+          "Der Abschuss des Militärhubschraubers, den Davutoglu erwähnte, war zudem erst im Mai dieses Jahres erfolgt, kurz vor den Parlamentswahlen in der Türkei, nicht 2014. Die diesen Monat abgeschossene Drohne dürfte wiederum dem russischen Militär in Syrien gehört haben.",
+          "Ein syrischer Hubschrauber wurde vergangenes Jahr abgeschossen."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "article": "train-6134",
+      "claim": "Die gemeinsame Liga scheitert vor allem daran, dass die Statuten der Fußballverbände sie nicht zulassen.",
+      "human": "unsupported",
+      "kind": "stronger than the source",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 0.98,
+        "evidence": [
+          "Die Entscheidung ist in beiden Ländern einstimmig: Eine Umsetzung dieses Formats ist aufgrund einer Vielzahl an Faktoren nicht realistisch und zielführend.",
+          "Auch die aktuellen Statuten von Weltverband und europäischem Verband würden einen Zusammenschluss zweier Ligen nicht zulassen.",
+          "Probleme sehen die beiden Ligen neben der Vergabe der Europacup-Plätze auch bei der Abstiegsregelung, der Vermarktung und den unterschiedlichen Rechtslagen."
+        ],
+        "problem": "Die Quelle nennt mehrere Faktoren und sagt nicht, dass die Verbandsstatuten der Hauptgrund für das Scheitern sind."
+      }
+    },
+    {
+      "article": "train-6489",
+      "claim": "Golden State fehlt nur noch ein Sieg, muss nun aber wegen einer Knieverletzung auf Stephen Curry verzichten.",
+      "human": "unsupported",
+      "kind": "stronger than the source",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 1.0,
+        "evidence": [
+          "Allerdings muss das punktebeste Team der Hauptrunde erneut um Stephen Curry bangen.",
+          "Der Star rutschte am Ende der ersten Halbzeit aus und verletzte sich am rechten Knie.",
+          "Weitere Untersuchungen am Montag sollten zeigen, ob er eine Pause einlegen muss.",
+          "Titelverteidiger Golden State Warriors fehlt nach dem 121:94 bei den Houston Rockets nur noch ein Sieg zum Einzug in die zweite Playoff-Runde."
+        ],
+        "problem": "Die Quelle sagt nur, dass Curry am rechten Knie verletzt wurde und weitere Untersuchungen klären sollten, ob er pausieren muss; ein Verzicht steht nicht fest."
+      }
+    },
+    {
+      "article": "train-1456",
+      "claim": "Laut Facebook ergab eine interne Untersuchung, dass niemand gegen die eigenen Richtlinien verstoßen hat.",
+      "human": "unsupported",
+      "kind": "stronger than the source",
+      "predicted": "unsupported",
+      "check": {
+        "label": "unsupported",
+        "confidence": 0.99,
+        "evidence": [
+          "In der vergangenen Woche teilte Facebook dann mit, eine interne Untersuchung habe keinerlei Hinweise auf systematische Nachrichten-Manipulationen ergeben.",
+          "Einzelne oder unbeabsichtigte Verstöße gegen die Facebook-Richtlinien könnten allerdings nicht ausgeschlossen werden."
+        ],
+        "problem": "Die Untersuchung fand laut Quelle keine Hinweise auf systematische Manipulationen; einzelne oder unbeabsichtigte Verstöße konnten aber nicht ausgeschlossen werden."
+      }
+    }
+  ]
+}

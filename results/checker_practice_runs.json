@@ -1,0 +1,70 @@
+{
+  "note": "Every run of the 40 practice claims, in order. Before the 14 harder claims were added, the first prompt got 26 of 26 on the first 26 claims once. That did not repeat: in the three runs below it got 23, 25 and 25 of those 26. The last run after the change was made after the AggreFact evaluation, with the same prompt.",
+  "before_the_prompt_change": [
+    {
+      "prompt_sha256": "a57ad4adbd0067a75c76464757df2e6603a4b9214129277a2ff65e60c90932b0",
+      "claims": 40,
+      "right": 35,
+      "false_claims_caught": "18 of 20",
+      "true_claims_blocked": "3 of 20",
+      "cost_usd": 0.00473638,
+      "failed_calls": 0
+    },
+    {
+      "prompt_sha256": "a57ad4adbd0067a75c76464757df2e6603a4b9214129277a2ff65e60c90932b0",
+      "claims": 40,
+      "right": 37,
+      "false_claims_caught": "20 of 20",
+      "true_claims_blocked": "3 of 20",
+      "cost_usd": 0.00409728,
+      "failed_calls": 0
+    },
+    {
+      "prompt_sha256": "a57ad4adbd0067a75c76464757df2e6603a4b9214129277a2ff65e60c90932b0",
+      "claims": 40,
+      "right": 38,
+      "false_claims_caught": "19 of 20",
+      "true_claims_blocked": "1 of 20",
+      "cost_usd": 0.00405578,
+      "failed_calls": 0
+    }
+  ],
+  "after_the_prompt_change": [
+    {
+      "prompt_sha256": "091d0e05f3bfe47baa9c7c39e3319905bc8e40437e2f029cef51fe20d50b7959",
+      "claims": 40,
+      "right": 40,
+      "false_claims_caught": "20 of 20",
+      "true_claims_blocked": "0 of 20",
+      "cost_usd": 0.006429525,
+      "failed_calls": 0
+    },
+    {
+      "prompt_sha256": "091d0e05f3bfe47baa9c7c39e3319905bc8e40437e2f029cef51fe20d50b7959",
+      "claims": 40,
+      "right": 40,
+      "false_claims_caught": "20 of 20",
+      "true_claims_blocked": "0 of 20",
+      "cost_usd": 0.00396213,
+      "failed_calls": 0
+    },
+    {
+      "prompt_sha256": "091d0e05f3bfe47baa9c7c39e3319905bc8e40437e2f029cef51fe20d50b7959",
+      "claims": 40,
+      "right": 40,
+      "false_claims_caught": "20 of 20",
+      "true_claims_blocked": "0 of 20",
+      "cost_usd": 0.00392963,
+      "failed_calls": 0
+    },
+    {
+      "prompt_sha256": "091d0e05f3bfe47baa9c7c39e3319905bc8e40437e2f029cef51fe20d50b7959",
+      "claims": 40,
+      "right": 39,
+      "false_claims_caught": "20 of 20",
+      "true_claims_blocked": "1 of 20",
+      "cost_usd": 0.0035756299999999998,
+      "failed_calls": 0
+    }
+  ]
+}

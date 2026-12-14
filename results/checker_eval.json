@@ -1,0 +1,2008 @@
+{
+  "model": "openai/gpt-6-luna",
+  "prompt_sha256": "091d0e05f3bfe47baa9c7c39e3319905bc8e40437e2f029cef51fe20d50b7959",
+  "model_calls": 185,
+  "cost_usd": 0.034014325,
+  "claims_checked": 185,
+  "failed_calls": 0,
+  "samples": {
+    "A": {
+      "claims": 100,
+      "failed_calls": 0,
+      "checker": {
+        "false_claims_caught": {
+          "hits": 5,
+          "total": 8,
+          "share": 0.625,
+          "interval_95": [
+            0.3057378545838018,
+            0.863158240538479
+          ]
+        },
+        "true_claims_blocked": {
+          "hits": 16,
+          "total": 92,
+          "share": 0.17391304347826086,
+          "interval_95": [
+            0.10998076035163003,
+            0.26398628527365164
+          ]
+        },
+        "supported_is_right": {
+          "hits": 76,
+          "total": 79,
+          "share": 0.9620253164556962,
+          "interval_95": [
+            0.8941976349856293,
+            0.9870021486979305
+          ]
+        },
+        "balanced_accuracy": 0.7255434782608696,
+        "accuracy": {
+          "hits": 81,
+          "total": 100,
+          "share": 0.81,
+          "interval_95": [
+            0.7222097592919214,
+            0.8748534600729575
+          ]
+        }
+      },
+      "always_supported": {
+        "false_claims_caught": {
+          "hits": 0,
+          "total": 8,
+          "share": 0.0,
+          "interval_95": [
+            0.0,
+            0.3244156195108769
+          ]
+        },
+        "true_claims_blocked": {
+          "hits": 0,
+          "total": 92,
+          "share": 0.0,
+          "interval_95": [
+            0.0,
+            0.04008280329209862
+          ]
+        },
+        "supported_is_right": {
+          "hits": 92,
+          "total": 100,
+          "share": 0.92,
+          "interval_95": [
+            0.8500173312059693,
+            0.9589070305141891
+          ]
+        },
+        "balanced_accuracy": 0.5,
+        "accuracy": {
+          "hits": 92,
+          "total": 100,
+          "share": 0.92,
+          "interval_95": [
+            0.8500173312059693,
+            0.9589070305141891
+          ]
+        }
+      },
+      "word_overlap": {
+        "false_claims_caught": {
+          "hits": 0,
+          "total": 8,
+          "share": 0.0,
+          "interval_95": [
+            0.0,
+            0.3244156195108769
+          ]
+        },
+        "true_claims_blocked": {
+          "hits": 0,
+          "total": 92,
+          "share": 0.0,
+          "interval_95": [
+            0.0,
+            0.04008280329209862
+          ]
+        },
+        "supported_is_right": {
+          "hits": 92,
+          "total": 100,
+          "share": 0.92,
+          "interval_95": [
+            0.8500173312059693,
+            0.9589070305141891
+          ]
+        },
+        "balanced_accuracy": 0.5,
+        "accuracy": {
+          "hits": 92,
+          "total": 100,
+          "share": 0.92,
+          "interval_95": [
+            0.8500173312059693,
+            0.9589070305141891
+          ]
+        }
+      },
+      "confidence": {
+        "threshold": 0.98,
+        "wrong_when_high": {
+          "hits": 12,
+          "total": 90,
+          "share": 0.13333333333333333,
+          "interval_95": [
+            0.07794605243571105,
+            0.2187411310735215
+          ]
+        },
+        "wrong_when_low": {
+          "hits": 7,
+          "total": 10,
+          "share": 0.7,
+          "interval_95": [
+            0.3967732199795652,
+            0.892210712513788
+          ]
+        }
+      }
+    },
+    "B": {
+      "claims": 114,
+      "failed_calls": 0,
+      "checker": {
+        "false_claims_caught": {
+          "hits": 37,
+          "total": 57,
+          "share": 0.6491228070175439,
+          "interval_95": [
+            0.519416545881409,
+            0.7599975392182597
+          ]
+        },
+        "true_claims_blocked": {
+          "hits": 7,
+          "total": 57,
+          "share": 0.12280701754385964,
+          "interval_95": [
+            0.060779830035075,
+            0.2324668958892925
+          ]
+        },
+        "supported_is_right": {
+          "hits": 50,
+          "total": 70,
+          "share": 0.7142857142857143,
+          "interval_95": [
+            0.5994958195463385,
+            0.8067792340819686
+          ]
+        },
+        "balanced_accuracy": 0.7631578947368421,
+        "accuracy": {
+          "hits": 87,
+          "total": 114,
+          "share": 0.7631578947368421,
+          "interval_95": [
+            0.6773396355726482,
+            0.8318184206655564
+          ]
+        }
+      },
+      "always_supported": {
+        "false_claims_caught": {
+          "hits": 0,
+          "total": 57,
+          "share": 0.0,
+          "interval_95": [
+            0.0,
+            0.06314100878346394
+          ]
+        },
+        "true_claims_blocked": {
+          "hits": 0,
+          "total": 57,
+          "share": 0.0,
+          "interval_95": [
+            0.0,
+            0.06314100878346394
+          ]
+        },
+        "supported_is_right": {
+          "hits": 57,
+          "total": 114,
+          "share": 0.5,
+          "interval_95": [
+            0.409723074449487,
+            0.5902769255505129
+          ]
+        },
+        "balanced_accuracy": 0.5,
+        "accuracy": {
+          "hits": 57,
+          "total": 114,
+          "share": 0.5,
+          "interval_95": [
+            0.409723074449487,
+            0.5902769255505129
+          ]
+        }
+      },
+      "word_overlap": {
+        "false_claims_caught": {
+          "hits": 1,
+          "total": 57,
+          "share": 0.017543859649122806,
+          "interval_95": [
+            0.0031035847066800985,
+            0.09290966938262722
+          ]
+        },
+        "true_claims_blocked": {
+          "hits": 0,
+          "total": 57,
+          "share": 0.0,
+          "interval_95": [
+            0.0,
+            0.06314100878346394
+          ]
+        },
+        "supported_is_right": {
+          "hits": 57,
+          "total": 113,
+          "share": 0.504424778761062,
+          "interval_95": [
+            0.4136203069022564,
+            0.5949382886664452
+          ]
+        },
+        "balanced_accuracy": 0.5087719298245614,
+        "accuracy": {
+          "hits": 58,
+          "total": 114,
+          "share": 0.5087719298245614,
+          "interval_95": [
+            0.4182224831780243,
+            0.5987494520299159
+          ]
+        }
+      },
+      "confidence": {
+        "threshold": 0.98,
+        "wrong_when_high": {
+          "hits": 26,
+          "total": 109,
+          "share": 0.23853211009174313,
+          "interval_95": [
+            0.16829549205620983,
+            0.3265716491399448
+          ]
+        },
+        "wrong_when_low": {
+          "hits": 1,
+          "total": 5,
+          "share": 0.2,
+          "interval_95": [
+            0.036223160969787456,
+            0.6244717358814612
+          ]
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "row": 519,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.97,
+      "failed_call": false
+    },
+    {
+      "row": 225,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 83,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 411,
+      "sample": "A",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 356,
+      "sample": "A",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 36,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 462,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 529,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 132,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 40,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 222,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 77,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 91,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 261,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 281,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 179,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 193,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 312,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 226,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 241,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 355,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.97,
+      "failed_call": false
+    },
+    {
+      "row": 459,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 348,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.97,
+      "failed_call": false
+    },
+    {
+      "row": 140,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 256,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 29,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 262,
+      "sample": "A",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 116,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 306,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 96,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 45,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 217,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 550,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 156,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 423,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 232,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 417,
+      "sample": "A",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 271,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 352,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 231,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 51,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 489,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 100,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 555,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 387,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 254,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.91,
+      "failed_call": false
+    },
+    {
+      "row": 55,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 374,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 211,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 530,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 154,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 46,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 406,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 321,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.91,
+      "failed_call": false
+    },
+    {
+      "row": 138,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 461,
+      "sample": "A",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 431,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 200,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 151,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 390,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 107,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 346,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 434,
+      "sample": "A",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 80,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 53,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 144,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 120,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 553,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 511,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.96,
+      "failed_call": false
+    },
+    {
+      "row": 538,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.97,
+      "failed_call": false
+    },
+    {
+      "row": 523,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 108,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.95,
+      "failed_call": false
+    },
+    {
+      "row": 35,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 178,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 365,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 453,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 325,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 0,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 30,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 473,
+      "sample": "A",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.97,
+      "failed_call": false
+    },
+    {
+      "row": 258,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 487,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 357,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 283,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 185,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 150,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 208,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.91,
+      "failed_call": false
+    },
+    {
+      "row": 164,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 72,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 20,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 98,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 546,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 253,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 268,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 330,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 115,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 413,
+      "sample": "A",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 485,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 468,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 378,
+      "sample": "A",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 111,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 174,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 212,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 235,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 236,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 239,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 246,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 248,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 251,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 262,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 279,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 286,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 291,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 292,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 297,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.96,
+      "failed_call": false
+    },
+    {
+      "row": 302,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 307,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 308,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 309,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 326,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 327,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 350,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 354,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 356,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 366,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 372,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 375,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 382,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 384,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 388,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 391,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 396,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 400,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 405,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 409,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 411,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 413,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 414,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 416,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 417,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 420,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 433,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 434,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 437,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 461,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 472,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 473,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.97,
+      "failed_call": false
+    },
+    {
+      "row": 474,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 486,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 493,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 502,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 512,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.97,
+      "failed_call": false
+    },
+    {
+      "row": 514,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 524,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 527,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 537,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 549,
+      "sample": "B",
+      "human": "unsupported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 529,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 133,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 528,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 46,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 40,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 237,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 45,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 477,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 347,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 160,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 310,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 241,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 505,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 107,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 399,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 116,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 294,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 386,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 187,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 348,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.97,
+      "failed_call": false
+    },
+    {
+      "row": 53,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 220,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 543,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 51,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 364,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 96,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 412,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 497,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 199,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 254,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.91,
+      "failed_call": false
+    },
+    {
+      "row": 228,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 0,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 258,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 431,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 193,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 518,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "unsupported",
+      "confidence": 0.98,
+      "failed_call": false
+    },
+    {
+      "row": 80,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 245,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 55,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 483,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 523,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 418,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 314,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 172,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 20,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 520,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 441,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 554,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 395,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 167,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 546,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 481,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 165,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    },
+    {
+      "row": 176,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 552,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 305,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "failed_call": false
+    },
+    {
+      "row": 145,
+      "sample": "B",
+      "human": "supported",
+      "predicted": "supported",
+      "confidence": 1.0,
+      "failed_call": false
+    }
+  ]
+}
