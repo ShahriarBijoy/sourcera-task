@@ -1,0 +1,162 @@
+{
+  "group_sizes": {
+    "unsupported": 4,
+    "supported": 14
+  },
+  "sample": [
+    {
+      "request": "1-vw",
+      "bullet": 2,
+      "article_id": "train-6390",
+      "text": "VW-Chef Matthias Müller hat allen EU-Finanzministern geschrieben und will mögliche Steuernachzahlungen übernehmen.",
+      "check": {
+        "label": "supported",
+        "confidence": 0.98,
+        "evidence": [
+          "VW-Chef Matthias Müller hat einen Brief an alle 28 EU-Finanzminister geschrieben.",
+          "In dem Schreiben, dass der Deutschen Presseagentur dpa vorliegt, heißt es wortwörtlich: Der Volkswagen Konzern wird dafür einstehen, dass etwaige Mehrsteuern ausgeglichen werden.",
+          "Müller bittet die Finanzminister, mögliche Steuernachzahlungen dem Konzern direkt in Rechnung zu stellen, auch wenn das mit organisatorischem Aufwand verbunden wäre."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "request": "2-heta",
+      "bullet": 0,
+      "article_id": "train-4989",
+      "text": "Die Heta ist die Abwicklungsgesellschaft, und die Finanzmarktaufsicht FMA ist ihre Abwicklungsbehörde.",
+      "check": {
+        "label": "unsupported",
+        "confidence": 0.97,
+        "evidence": [
+          "Der erste Abwicklungsschritt erfolgte am 1. März 2015: Da landete die Abwicklungsgesellschaft Heta Asset Resolution AG im BaSAG und damit unter den Fittichen der Abwicklungsbehörde FMA.",
+          "Um 16 Uhr hat Heta-Abwicklerin FMA ihren Mandatsbescheid erlassen, der die Gläubigerbeteiligung (Bail-in) samt Schuldenschnitt vorsieht."
+        ],
+        "problem": "The source identifies Heta Asset Resolution AG as the company being wound down, not as the winding-down company itself."
+      }
+    },
+    {
+      "request": "1-vw",
+      "bullet": 1,
+      "article_id": "train-6331",
+      "text": "Der VKI sammelt in Österreich Anmeldungen für ein Verfahren in den Niederlanden; mehr als 33.000 VW-Kunden haben sich bereits angemeldet.",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Wien – Mehr als 33.000 Volkswagen-Kunden haben sich in Österreich bisher für ein Sammelverfahren angemeldet, mit dem der Verein für Konsumenteninformation (VKI) in den Niederlanden vor Gericht ziehen will."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "request": "1-vw",
+      "bullet": 0,
+      "article_id": "train-2126",
+      "text": "Volkswagen hat Dieselfahrzeuge mit manipulierter Abgassoftware ausgestattet; in Österreich sind laut VCÖ rund 363.000 Fahrzeuge betroffen.",
+      "check": {
+        "label": "unsupported",
+        "confidence": 0.98,
+        "evidence": [
+          "Von der Affäre um manipulierte Abgaswerte bei VW-Dieselautos seien in Österreich vorsichtig geschätzt 363.000 Fahrzeuge betroffen.",
+          "Wien – Im Abgasskandal bei Volkswagen haben zwei grüne Abgeordnete aus Österreich Anzeige bei der Staatsanwaltschaft Salzburg eingebracht.",
+          "Auch dem Verkehrsclub Österreich (VCÖ) dauert der Zeitplan für die Pkw-Nachrüstungen, die der Volkswagen-Konzern angekündigt hat, viel zu lange."
+        ],
+        "problem": "Die Quelle nennt manipulierte Abgaswerte, nicht ausdrücklich manipulierte Software, und schreibt die Schätzung von 363.000 betroffenen Fahrzeugen nicht dem VCÖ zu."
+      }
+    },
+    {
+      "request": "1-vw",
+      "bullet": 4,
+      "article_id": "train-6390",
+      "text": "In Österreich wird CO2 über die Normverbrauchsabgabe besteuert, die vom Händler eingehoben wird, der meist im VW-Besitz ist.",
+      "check": {
+        "label": "unsupported",
+        "confidence": 0.98,
+        "evidence": [
+          "In Österreich erfolgt die Besteuerung des CO2-Ausstoßes über die Normverbrauchsabgabe (NoVA).",
+          "Diese wird vom Autohändler eingehoben, der daher auch abgabenpflichtig ist – im Falle einer Steuernachzahlung ist daher der Händler der Ansprechpartner für die Finanzbehörden.",
+          "Rund 60 Prozent der VW-Händler in Österreich stehen aber ohnehin im Besitz des deutschen Autokonzerns."
+        ],
+        "problem": "The source says around 60 percent of VW dealers in Austria are owned by VW, not that dealers are usually VW-owned."
+      }
+    },
+    {
+      "request": "3-wahl",
+      "bullet": 2,
+      "article_id": "train-6881",
+      "text": "Im ersten Wahlgang erhielt Hofer 35,1 Prozent, Van der Bellen 21,3 Prozent; Hofer galt danach als Favorit.",
+      "check": {
+        "label": "supported",
+        "confidence": 1.0,
+        "evidence": [
+          "Nach dem ersten Wahlgang war Hofer Favorit für die Stichwahl.",
+          "35,1 Prozent hatte der FPÖ-Kandidat erhalten, lediglich 21,3 Prozent Alexander Van der Bellen."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "request": "3-wahl",
+      "bullet": 1,
+      "article_id": "train-68",
+      "text": "Die Kandidaten waren neben Hofer und Van der Bellen unter anderem Irmgard Griss, Rudolf Hundstorfer (SPÖ), Andreas Khol (ÖVP) und Richard Lugner.",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "SPÖ räumt \"schmerzliche Niederlage ein\" – Griss-Wahlkampfmanager Tesselaar sieht \"auf jeden Fall historisches Ergebnis\".",
+          "Dass Rudolf Hundstorfer (SPÖ) und Andreas Khol (ÖVP) schwere Niederlagen erlitten, führt FPÖ-Generalsekretär Kickl auf den fatalen Kurs der Regierung zurück.",
+          "Das Wahlkampfteam rund um die unabhängige Kandidatin Irmgard Griss will erst einmal das Ergebnis der Wahlkarten sowie der Briefwahl abwarten, bevor es ein endgültiges Resümee zieht.",
+          "Richard Lugner machte die Umfragen und den Dreikampf für sein Abschneiden verantwortlich."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "request": "1-vw",
+      "bullet": 3,
+      "article_id": "train-2126",
+      "text": "Zwei grüne Abgeordnete haben in Salzburg Anzeige erstattet; der VCÖ nennt die lange Nachrüstungsdauer eine Verhöhnung.",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Wien – Im Abgasskandal bei Volkswagen haben zwei grüne Abgeordnete aus Österreich Anzeige bei der Staatsanwaltschaft Salzburg eingebracht.",
+          "Dieses Schneckentempo ist eine Verhöhnung aller Betroffenen und geht auf Kosten der Gesundheit der Bevölkerung, kritisierte der VCÖ am Freitag."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "request": "2-heta",
+      "bullet": 4,
+      "article_id": "train-8823",
+      "text": "Österreich würde 1,23 Milliarden Euro an Bayern zahlen; der Generalvergleich wird laut Bericht noch geprüft.",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "BayernLB und Heta sowie die Griss-Kommission II und die FMA als Abwicklerin, prüfen immer noch den Generalvergleich, den Freistaat Bayern und Republik schließen wollen.",
+          "Wie berichtet würde Österreich 1,23 Mrd. Euro nach Bayern zahlen, dafür würden alle anhängigen Verfahren beendet."
+        ],
+        "problem": ""
+      }
+    },
+    {
+      "request": "2-heta",
+      "bullet": 2,
+      "article_id": "train-4989",
+      "text": "Alle Zinsen ab März 2015 sind gestrichen, und alle Anleihen werden Ende 2023 fällig.",
+      "check": {
+        "label": "supported",
+        "confidence": 0.99,
+        "evidence": [
+          "Dritter Punkt im Abwicklungspaket: Gestrichen sind auch alle Zinsen ab März 2015, als die Heta zum Abwicklungsfall gemäß Bankensanierungs- und Abwicklungsgesetzes (BaSAG) wurde.",
+          "Zudem werden die Forderungen vereinheitlicht: Die Fälligkeiten aller Anleihen werden erstreckt; die Forderungen werden Ende 2023 fällig."
+        ],
+        "problem": ""
+      }
+    }
+  ]
+}
