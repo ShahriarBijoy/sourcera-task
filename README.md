@@ -95,18 +95,18 @@ The agent needs a confidence for its search filter. Logistic regression gives on
 
 ### Part 2: checker
 
-The checker catches about two of three false claims. The 100 claims from the task hold only 8 false ones, so I added a sample with all 57 false claims of the same subset and 57 true ones.
+The checker catches about two of three false claims. The 100 claims from the task hold only 8 false ones, too few to measure that. So I added a balanced sample: all 57 false claims of the same subset and 57 true ones.
 
-| | The 100 claims | Larger sample (114) |
+| | Task sample<br/>(8 false, 92 true) | Balanced sample<br/>(57 false, 57 true) |
 |---|---|---|
 | **False claims caught** | 5 of 8 | **37 of 57 (65%)** [.52, .76] |
 | True claims blocked by mistake | 16 of 92 (17%) | 7 of 57 (12%) |
-| Accuracy | 81% | 76% |
-| Accuracy if you approve everything | 92% | 50% |
+| **Accuracy of my checker** | 81% | **76%** |
+| For comparison: no checker, approve everything | 92% | 50% |
 
-The first row matters most to an editor, because a false claim that gets through is printed. Accuracy misleads on the 100 claims: approving everything scores 92% and catches nothing.
+The first row matters most to an editor, because a false claim that gets through is printed. The last row only shows how many claims in each sample are true. On the task sample my checker scores below it, because it blocks 16 true claims, but approving everything catches no false claim at all.
 
-Answers vary a little: three repeats on the 100 claims blocked 17, 14 and 12 true ones. A bigger checker, GPT-6.2 Sol, caught 40 of 57 at 17 times the cost, so I kept the small one.
+Answers vary a little: three repeats on the task sample blocked 17, 14 and 12 true ones. A bigger checker, GPT-6.2 Sol, caught 40 of the 57 at 17 times the cost, so I kept the small one.
 
 ### Hand check of 10 bullets
 
